@@ -285,10 +285,10 @@ I18N = {
         "subscription_body": "Abonamentul de suport Terrabit include accesul la tot portofoliul nostru de module, "
         "f&#259;r&#259; achizi&#539;ie separat&#259;, &#238;mpreun&#259; cu actualizarea lor la fiecare versiune "
         "nou&#259; de Odoo &#537;i suportul dezvoltatorilor care le construiesc.",
-        "rating_cta": "L&#259;sa&#539;i un rating &darr;",
+        "rating_cta": "Evalua&#539;i modulul &darr;",
         "rating_free_title": "V-a ajutat acest modul?",
         "rating_free_body": "E gratuit, construit &#537;i &#238;ntre&#539;inut de programatorii Terrabit. Dac&#259; v-a economisit timp, "
-        "un rating pe aceast&#259; pagin&#259; e cel mai bun mod de a ne mul&#539;umi &mdash; &#537;i &#238;i ajut&#259; pe al&#539;i utilizatori Odoo s&#259; &#238;l g&#259;seasc&#259;. "
+        "o evaluare pe aceast&#259; pagin&#259; e cel mai bun mod de a ne mul&#539;umi &mdash; &#537;i &#238;i ajut&#259; pe al&#539;i utilizatori Odoo s&#259; &#238;l g&#259;seasc&#259;. "
         "V&#259; mul&#539;umim pentru sprijin!",
         "demo_alt": "Demonstra&#539;ie animat&#259; a modulului",
         "video_title": "Vede&#539;i prezentarea",
@@ -296,7 +296,7 @@ I18N = {
         "video_button": "Vede&#539;i pe YouTube",
         "video_lang": {"en": " (&#238;n englez&#259;)", "ro": ""},
         "rating_paid_title": "Sunte&#539;i mul&#539;umit de acest modul?",
-        "rating_paid_body": "Un rating pe aceast&#259; pagin&#259; &#238;i ajut&#259; pe al&#539;i utilizatori Odoo s&#259; &#238;l g&#259;seasc&#259; &#537;i le arat&#259; "
+        "rating_paid_body": "O evaluare pe aceast&#259; pagin&#259; &#238;i ajut&#259; pe al&#539;i utilizatori Odoo s&#259; &#238;l g&#259;seasc&#259; &#537;i le arat&#259; "
         "programatorilor no&#537;tri ce func&#539;ioneaz&#259; bine. V&#259; mul&#539;umim!",
     },
 }
