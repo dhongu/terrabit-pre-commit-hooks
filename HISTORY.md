@@ -15,6 +15,8 @@
   Apps (`#loempia-comments`): cererea se trimite înainte de achiziție; dacă e utilă și
   altor utilizatori o putem adăuga în modul, altfel facem ofertă de adaptare. Adaptarea nu mai e
   pomenită și în cardul de suport, care rămâne doar cu întrebările despre modul.
+- `tb-gen-index`: cererea de rating de sub hero are în dreapta linkul „Lăsați un rating ↓” („Rate this
+  module ↓”) către comentariile paginii Apps (`#loempia-comments`), pe modulele gratuite și pe cele plătite.
 
 ## 1.18.0
 

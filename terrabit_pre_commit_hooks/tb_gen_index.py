@@ -213,6 +213,7 @@ I18N = {
         "subscription_body": "The Terrabit support subscription includes access to our whole module portfolio, with no "
         "separate purchase, together with upgrades to every new Odoo version and support from the developers who "
         "build them.",
+        "rating_cta": "Rate this module &darr;",
         "rating_free_title": "Did this module help you?",
         "rating_free_body": "It is free, built and maintained by the Terrabit developers. If it saved you time, "
         "a rating on this page is the best way to say thanks &mdash; and it helps other Odoo users find it too. "
@@ -284,6 +285,7 @@ I18N = {
         "subscription_body": "Abonamentul de suport Terrabit include accesul la tot portofoliul nostru de module, "
         "f&#259;r&#259; achizi&#539;ie separat&#259;, &#238;mpreun&#259; cu actualizarea lor la fiecare versiune "
         "nou&#259; de Odoo &#537;i suportul dezvoltatorilor care le construiesc.",
+        "rating_cta": "L&#259;sa&#539;i un rating &darr;",
         "rating_free_title": "V-a ajutat acest modul?",
         "rating_free_body": "E gratuit, construit &#537;i &#238;ntre&#539;inut de programatorii Terrabit. Dac&#259; v-a economisit timp, "
         "un rating pe aceast&#259; pagin&#259; e cel mai bun mod de a ne mul&#539;umi &mdash; &#537;i &#238;i ajut&#259; pe al&#539;i utilizatori Odoo s&#259; &#238;l g&#259;seasc&#259;. "
@@ -531,11 +533,13 @@ SUPPORT = """
 # artificială a clasamentului (stimulente, cumpărări proprii) — o rugăminte simplă, fără
 # nimic la schimb, e în regulă. Textul diferă după cum modulul e gratuit sau plătit.
 RATING = """
-<div class="d-flex align-items-start rounded-4 px-4 py-3 mb-4" style="background-color:#DEF1DD;color:%(body)s;">
+<div class="d-flex flex-wrap align-items-center rounded-4 px-4 py-3 mb-4" style="background-color:#DEF1DD;color:%(body)s;">
   <span class="flex-shrink-0 me-3" style="font-size:26px;line-height:1.2;color:%(primary)s;">&#9733;</span>
-  <div style="font-size:16px;line-height:1.55;">
+  <div class="flex-grow-1 me-md-3" style="font-size:16px;line-height:1.55;flex-basis:0;min-width:240px;">
     <span class="fw-bold" style="color:%(primary)s;">%(title)s</span> %(text)s
   </div>
+  <a href="#loempia-comments" class="d-inline-block mt-2 mt-md-0 flex-shrink-0 fw-bold text-decoration-none"
+     style="color:%(primary)s;white-space:nowrap;">%(cta)s</a>
 </div>
 """
 
@@ -1557,7 +1561,9 @@ def build_dependencies(addon_dir, manifest, lang="en"):
 def build_rating(manifest, lang="en"):
     strings = I18N[lang]
     kind = "paid" if manifest.get("price") else "free"
-    return RATING % dict(TB, title=strings[f"rating_{kind}_title"], text=strings[f"rating_{kind}_body"])
+    return RATING % dict(
+        TB, title=strings[f"rating_{kind}_title"], text=strings[f"rating_{kind}_body"], cta=strings["rating_cta"]
+    )
 
 
 def build_stats(lang="en"):
