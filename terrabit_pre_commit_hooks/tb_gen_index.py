@@ -169,7 +169,7 @@ I18N = {
         "scope_title": "What the price covers",
         "scope_licence": "<strong>The module licence only.</strong> Assistance, installation, "
         "configuration, data migration and training are not included and are quoted separately "
-        "&mdash; except for Terrabit implementation customers, whose subscription covers them.",
+        "&mdash; except for Terrabit support customers, whose subscription covers them.",
         "scope_used": "<strong>These modules are not shelfware.</strong> We build and maintain them "
         "for our own Odoo implementations &mdash; they run in production at our customers, which is "
         "why they keep up with each Odoo release and with the changes ANAF publishes.",
@@ -206,10 +206,11 @@ I18N = {
         "quality_test": "1 automated test",
         "quality_tests": "%(n)s automated tests",
         "quality_coverage": "%(p)s%% code coverage",
-        "subscription_title": "For projects implemented by Terrabit,",
-        "subscription_body": "the post-implementation subscription includes access to our module portfolio, with no "
+        "subscription_title": "Terrabit support customers don't pay for the modules",
+        "subscription_body": "The Terrabit support subscription includes access to our whole module portfolio, with no "
         "separate purchase, together with upgrades to every new Odoo version and support from the developers who "
-        "build the modules.",
+        "build them.",
+        "subscription_cta": "Ask for a support offer &rarr;",
         "rating_free_title": "Did this module help you?",
         "rating_free_body": "It is free, built and maintained by the Terrabit developers. If it saved you time, "
         "a rating on this page is the best way to say thanks &mdash; and it helps other Odoo users find it too. "
@@ -235,8 +236,8 @@ I18N = {
         "scope_title": "Ce acoper&#259; pre&#539;ul",
         "scope_licence": "<strong>Doar licen&#539;a modulului.</strong> Asisten&#539;a, instalarea, "
         "configurarea, migrarea datelor &#537;i instruirea nu sunt incluse &#537;i se "
-        "contracteaz&#259; separat &mdash; cu excep&#539;ia clien&#539;ilor de implementare "
-        "Terrabit, la care sunt cuprinse &#238;n abonament.",
+        "contracteaz&#259; separat &mdash; cu excep&#539;ia clien&#539;ilor cu suport Terrabit, "
+        "la care sunt incluse &#238;n abonament.",
         "scope_used": "<strong>Modulele nu stau pe raft.</strong> Le construim &#537;i le "
         "&#238;ntre&#539;inem pentru propriile noastre implement&#259;ri Odoo &mdash; ruleaz&#259; "
         "&#238;n produc&#539;ie la clien&#539;ii no&#537;tri, de aceea &#539;in pasul cu fiecare "
@@ -271,10 +272,11 @@ I18N = {
         "quality_test": "1 test automat",
         "quality_tests": "%(n)s teste automate",
         "quality_coverage": "acoperire cod %(p)s%%",
-        "subscription_title": "Pentru proiectele implementate de Terrabit,",
-        "subscription_body": "abonamentul postimplementare include accesul la portofoliul nostru de module, f&#259;r&#259; "
-        "achizi&#539;ie separat&#259;, &#238;mpreun&#259; cu actualizarea lor la fiecare versiune nou&#259; de Odoo "
-        "&#537;i suportul dezvoltatorilor care le construiesc.",
+        "subscription_title": "Clien&#539;ii cu suport Terrabit nu pl&#259;tesc modulele",
+        "subscription_body": "Abonamentul de suport Terrabit include accesul la tot portofoliul nostru de module, "
+        "f&#259;r&#259; achizi&#539;ie separat&#259;, &#238;mpreun&#259; cu actualizarea lor la fiecare versiune "
+        "nou&#259; de Odoo &#537;i suportul dezvoltatorilor care le construiesc.",
+        "subscription_cta": "Cere&#539;i o ofert&#259; de suport &rarr;",
         "rating_free_title": "V-a ajutat acest modul?",
         "rating_free_body": "E gratuit, construit &#537;i &#238;ntre&#539;inut de programatorii Terrabit. Dac&#259; v-a economisit timp, "
         "un rating pe aceast&#259; pagin&#259; e cel mai bun mod de a ne mul&#539;umi &mdash; &#537;i &#238;i ajut&#259; pe al&#539;i utilizatori Odoo s&#259; &#238;l g&#259;seasc&#259;. "
@@ -476,15 +478,17 @@ SCOPE_NOTE = """
 </section>
 """
 
-# Abonamentul Terrabit: proiectele implementate de Terrabit au acces la portofoliul de module prin abonamentul
-# postimplementare (cu upgrade-uri și suport), fără să le cumpere de pe Apps. Apare doar pe modulele cu preț, înaintea notei de acoperire și a
-# CTA-ului de suport; caseta are culorile cererii de rating.
+# Abonamentul de suport Terrabit: clienții cu suport (implementați de noi sau preluați de la alt
+# implementator) au acces la portofoliul de module fără să le cumpere de pe Apps. Apare doar pe
+# modulele cu preț, imediat sub cererea de rating, ca să fie văzut înaintea prețului. Bordura
+# stângă groasă și titlul mare o separă vizual de caseta de rating (același verde pal).
 SUBSCRIPTION = """
-<div class="d-flex align-items-start rounded-4 px-4 py-3 mt-4 mb-3" style="background-color:#DEF1DD;color:%(body)s;">
-  <span class="flex-shrink-0 me-3" style="font-size:24px;line-height:1.2;color:%(primary)s;">&#10003;</span>
-  <div style="font-size:16px;line-height:1.55;">
-    <span class="fw-bold" style="color:%(primary)s;">%(subscription_title)s</span> %(subscription_body)s
-  </div>
+<div class="rounded-4 px-4 py-3 mb-4" style="background-color:#ffffff;color:%(body)s;border:2px solid %(primary)s;border-left-width:10px;">
+  <h2 class="fw-bold mb-2" style="color:%(primary)s;font-size:22px;letter-spacing:-0.2px;border:none;">&#10003; %(subscription_title)s</h2>
+  <p class="mb-3" style="font-size:16px;line-height:1.55;">%(subscription_body)s</p>
+  <a href="%(contact_url)s" target="_blank" rel="noopener"
+     class="d-inline-block fw-bold text-decoration-none rounded-3"
+     style="background-color:%(primary)s;color:#ffffff;padding:10px 24px;font-size:15px;">%(subscription_cta)s</a>
 </div>
 """
 
@@ -1557,10 +1561,10 @@ def gen_index(addon_dir, cross_sell=True, allow_ro=False, lang="en", scope_note=
         WRAP_OPEN,
         build_hero(addon_dir, manifest, lang),
         build_rating(manifest, lang),
+        (SUBSCRIPTION % strings) if manifest.get("price") else "",
         build_dependencies(addon_dir, manifest, lang),
         build_tabs(tabs, demo=build_demo(addon_dir, lang), video=build_video(addon_dir, lang)),
         build_stats(lang),
-        (SUBSCRIPTION % strings) if manifest.get("price") else "",
         (SCOPE_NOTE % strings) if scope_note else "",
         SUPPORT % strings,
         build_cross_sell(addon_dir, manifest, lang=lang, external=external) if cross_sell else "",

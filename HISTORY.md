@@ -1,5 +1,15 @@
 # Istoric
 
+## 1.19.0
+
+- `tb-gen-index`: caseta abonamentului devine „Clienții cu suport Terrabit nu plătesc modulele”
+  („Terrabit support customers don't pay for the modules”): titlu mare, bordură verde groasă și
+  buton „Cereți o ofertă de suport” către adresa de suport, ca să nu se confunde cu cererea de
+  rating. Se mută imediat sub cererea de rating, înaintea prețului și a dependențelor. Textul
+  leagă accesul gratuit la module de abonamentul de suport, nu de implementarea făcută de Terrabit,
+  iar rândul „Doar licența modulului” din „Ce acoperă prețul” spune același lucru. Apare tot doar
+  pe modulele cu preț.
+
 ## 1.18.0
 
 - `tb-gen-index`: în cardul de statistici, numărul de module publicate devine imaginea animată
