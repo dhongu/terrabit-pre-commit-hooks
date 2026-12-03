@@ -180,8 +180,11 @@ I18N = {
         # ruperile de rând reproduc exact pagina generată înainte de unificare în suitele
         # EN, ca sincronizarea să nu rescrie sute de index.html doar pe spații
         # sub story_body, în același card: invitația la suport, urmată de buton
-        "support_body": "Questions about this module, or need it adapted to your processes?\n"
-        "     Write to us &mdash; the developers who build it will answer.",
+        "support_body": "Questions about this module? Write to us &mdash; the developers who build it will answer.",
+        "feature_title": "Missing a feature?",
+        "feature_body": "Tell us before you buy. If it is useful to other users too, we can add it to the module; "
+        "if it is specific to your company, we will quote the customisation.",
+        "feature_cta": "Write to us &rarr;",
         "support_cta": "Terrabit support &rarr;",
         # ruperile de rând reproduc pagina generată înainte, ca sincronizarea să nu rescrie
         # sute de index.html doar pe spații; titlul cardului e support_title
@@ -246,8 +249,13 @@ I18N = {
         "de la o firm&#259; la alta, deci o instalare func&#539;ional&#259; e un exerci&#539;iu de "
         "configurare, nu doar o instalare de modul.",
         "support_title": "Ave&#539;i nevoie de ajutor la implementare?",
-        "support_body": "Ave&#539;i &#238;ntreb&#259;ri despre modul sau vre&#539;i s&#259; &#238;l adapt&#259;m "
-        "proceselor voastre? Scrie&#539;i-ne &mdash; v&#259; r&#259;spund programatorii care &#238;l dezvolt&#259;.",
+        "support_body": "Ave&#539;i &#238;ntreb&#259;ri despre modul? Scrie&#539;i-ne &mdash; v&#259; r&#259;spund "
+        "programatorii care &#238;l dezvolt&#259;.",
+        "feature_title": "V&#259; lipse&#537;te o func&#539;ionalitate?",
+        "feature_body": "Spune&#539;i-ne &#238;nainte de achizi&#539;ie. Dac&#259; e util&#259; &#537;i altor utilizatori, "
+        "o putem ad&#259;uga &#238;n modul; dac&#259; e specific&#259; firmei voastre, v&#259; facem o ofert&#259; "
+        "de adaptare.",
+        "feature_cta": "Scrie&#539;i-ne &rarr;",
         "support_cta": "Suport Terrabit &rarr;",
         "story_body": "Cele peste 800 de aplica&#539;ii ale noastre de pe Odoo Apps Store sunt "
         "folosite &#238;n implement&#259;ri Odoo din Europa, America, Asia &#537;i Africa &mdash; de "
@@ -484,6 +492,20 @@ SUBSCRIPTION = """
 <div class="rounded-4 px-4 py-3 mt-4 mb-3" style="background-color:#ffffff;color:%(body)s;border:2px solid %(primary)s;border-left-width:10px;">
   <h2 class="fw-bold mb-2" style="color:%(primary)s;font-size:22px;letter-spacing:-0.2px;border:none;">&#10003; %(subscription_title)s</h2>
   <p class="mb-0" style="font-size:16px;line-height:1.55;">%(subscription_body)s</p>
+</div>
+"""
+
+# Cererea de funcționalitate: pe modulele cu preț, imediat după taburi, unde cititorul tocmai a
+# văzut ce face modulul. Casetă mică, pe un rând, cu link, ca să nu încarce pagina; adaptarea
+# apare doar aici, nu și în cardul de suport.
+FEATURE_REQUEST = """
+<div class="d-md-flex align-items-center rounded-4 px-4 py-3 mt-4 mb-3 border" style="color:%(body)s;">
+  <span class="flex-shrink-0 me-3" style="font-size:22px;line-height:1.2;color:%(primary)s;">&#10133;</span>
+  <div class="flex-grow-1 me-md-3" style="font-size:16px;line-height:1.55;">
+    <span class="fw-bold" style="color:%(primary)s;">%(feature_title)s</span> %(feature_body)s
+  </div>
+  <a href="%(contact_url)s" target="_blank" rel="noopener" class="d-inline-block mt-2 mt-md-0 flex-shrink-0 fw-bold text-decoration-none"
+     style="color:%(primary)s;white-space:nowrap;">%(feature_cta)s</a>
 </div>
 """
 
@@ -1560,6 +1582,7 @@ def gen_index(addon_dir, cross_sell=True, allow_ro=False, lang="en", scope_note=
         build_rating(manifest, lang),
         build_dependencies(addon_dir, manifest, lang),
         build_tabs(tabs, demo=build_demo(addon_dir, lang), video=build_video(addon_dir, lang)),
+        (FEATURE_REQUEST % strings) if manifest.get("price") else "",
         build_stats(lang),
         (SUBSCRIPTION % strings) if manifest.get("price") else "",
         (SCOPE_NOTE % strings) if scope_note else "",
