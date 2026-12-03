@@ -1,5 +1,16 @@
 # Istoric
 
+## 1.20.0
+
+- `tb-gen-index`: în cardul de statistici, nivelul de parteneriat nu mai e cuvântul „Silver”, ci logo-ul
+  Odoo din brand assets (`odoo_logo.svg` de pe CDN-ul Odoo, neschimbat), aliniat cu cifra animată din
+  cardul vecin; dedesubt, „Silver Partner” pe primul rând (`#5B899E`, culoarea insignei Odoo Silver) și
+  „Implementation & Support” („Implementare și suport”). Logo-ul rămâne centrat și pe telefon, când
+  cardul e mai îngust decât imaginea (decizia lui Cozmin).
+- `STAT_ITEMS` primește a patra valoare: șablonul imaginii (`STAT_IMAGE`, `STAT_LOGO`).
+- `tb-gen-index`: butonul din caseta de evaluare devine „★ Leave a rating ↓” („★ Lăsați o evaluare ↓”), în
+  loc de „Rate this module ↓” („Evaluați modulul ↓”), ca să nu mai repete „modul” după titlul casetei.
+
 ## 1.19.2
 
 - `tb-gen-index`: în caseta de evaluare de sub hero, textul e centrat, iar linkul „Evaluați modulul ↓”

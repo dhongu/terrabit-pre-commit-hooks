@@ -303,7 +303,10 @@ class TestStatsCard(unittest.TestCase):
         self.assertNotIn(">800+<", html)
         self.assertIn("Modules published on Odoo Apps", html)
 
-    def test_partner_level_stays_text(self):
+    def test_partner_level_is_the_odoo_logo(self):
         html = tb_gen_index.build_stats("ro")
-        self.assertIn(">Silver</div>", html)
+        self.assertIn('src="https://odoocdn.com/openerp_website/static/src/img/assets/svg/odoo_logo.svg"', html)
+        self.assertIn(">Silver Partner</span>Implementare &#537;i suport", html)
+        self.assertNotIn(">Silver</div>", html)
         self.assertIn("Module publicate pe Odoo Apps", html)
+        self.assertIn(">Silver Partner</span>Implementation &amp; Support", tb_gen_index.build_stats("en"))
