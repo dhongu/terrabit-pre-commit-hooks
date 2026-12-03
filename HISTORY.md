@@ -11,7 +11,8 @@
 - `tb-gen-index`: cardul de suport „Aveți nevoie de ajutor la implementare?” are textul aliniat la
   stânga și butonul „Suport Terrabit” în dreapta, pe ecranele late; pe telefon butonul trece sub text.
 - `tb-gen-index`: casetă nouă „Vă lipsește o funcționalitate?” („Missing a feature?”), doar pe
-  modulele cu preț, imediat după taburi: cererea se trimite înainte de achiziție; dacă e utilă și
+  modulele cu preț, imediat după taburi, cu link „Lăsați un comentariu ↓” la comentariile paginii
+  Apps (`#loempia-comments`): cererea se trimite înainte de achiziție; dacă e utilă și
   altor utilizatori o putem adăuga în modul, altfel facem ofertă de adaptare. Adaptarea nu mai e
   pomenită și în cardul de suport, care rămâne doar cu întrebările despre modul.
 

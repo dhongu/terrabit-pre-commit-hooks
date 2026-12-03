@@ -182,9 +182,9 @@ I18N = {
         # sub story_body, în același card: invitația la suport, urmată de buton
         "support_body": "Questions about this module? Write to us &mdash; the developers who build it will answer.",
         "feature_title": "Missing a feature?",
-        "feature_body": "Tell us before you buy. If it is useful to other users too, we can add it to the module; "
+        "feature_body": "Tell us in a comment on this page before you buy. If it is useful to other users too, we can add it to the module; "
         "if it is specific to your company, we will quote the customisation.",
-        "feature_cta": "Write to us &rarr;",
+        "feature_cta": "Leave a comment &darr;",
         "support_cta": "Terrabit support &rarr;",
         # ruperile de rând reproduc pagina generată înainte, ca sincronizarea să nu rescrie
         # sute de index.html doar pe spații; titlul cardului e support_title
@@ -252,10 +252,11 @@ I18N = {
         "support_body": "Ave&#539;i &#238;ntreb&#259;ri despre modul? Scrie&#539;i-ne &mdash; v&#259; r&#259;spund "
         "programatorii care &#238;l dezvolt&#259;.",
         "feature_title": "V&#259; lipse&#537;te o func&#539;ionalitate?",
-        "feature_body": "Spune&#539;i-ne &#238;nainte de achizi&#539;ie. Dac&#259; e util&#259; &#537;i altor utilizatori, "
+        "feature_body": "Spune&#539;i-ne &#238;ntr-un comentariu pe aceast&#259; pagin&#259;, &#238;nainte de "
+        "achizi&#539;ie. Dac&#259; e util&#259; &#537;i altor utilizatori, "
         "o putem ad&#259;uga &#238;n modul; dac&#259; e specific&#259; firmei voastre, v&#259; facem o ofert&#259; "
         "de adaptare.",
-        "feature_cta": "Scrie&#539;i-ne &rarr;",
+        "feature_cta": "L&#259;sa&#539;i un comentariu &darr;",
         "support_cta": "Suport Terrabit &rarr;",
         "story_body": "Cele peste 800 de aplica&#539;ii ale noastre de pe Odoo Apps Store sunt "
         "folosite &#238;n implement&#259;ri Odoo din Europa, America, Asia &#537;i Africa &mdash; de "
@@ -496,15 +497,15 @@ SUBSCRIPTION = """
 """
 
 # Cererea de funcționalitate: pe modulele cu preț, imediat după taburi, unde cititorul tocmai a
-# văzut ce face modulul. Casetă mică, pe un rând, cu link, ca să nu încarce pagina; adaptarea
+# văzut ce face modulul. Casetă mică, pe un rând, fără iconiță, cu link la comentariile paginii
+# Apps (#loempia-comments, ancora secțiunii „Please log in to comment”); adaptarea
 # apare doar aici, nu și în cardul de suport.
 FEATURE_REQUEST = """
 <div class="d-md-flex align-items-center rounded-4 px-4 py-3 mt-4 mb-3 border" style="color:%(body)s;">
-  <span class="flex-shrink-0 me-3" style="font-size:22px;line-height:1.2;color:%(primary)s;">&#10133;</span>
   <div class="flex-grow-1 me-md-3" style="font-size:16px;line-height:1.55;">
     <span class="fw-bold" style="color:%(primary)s;">%(feature_title)s</span> %(feature_body)s
   </div>
-  <a href="%(contact_url)s" target="_blank" rel="noopener" class="d-inline-block mt-2 mt-md-0 flex-shrink-0 fw-bold text-decoration-none"
+  <a href="#loempia-comments" class="d-inline-block mt-2 mt-md-0 flex-shrink-0 fw-bold text-decoration-none"
      style="color:%(primary)s;white-space:nowrap;">%(feature_cta)s</a>
 </div>
 """
