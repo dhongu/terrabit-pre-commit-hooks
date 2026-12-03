@@ -210,7 +210,6 @@ I18N = {
         "subscription_body": "The Terrabit support subscription includes access to our whole module portfolio, with no "
         "separate purchase, together with upgrades to every new Odoo version and support from the developers who "
         "build them.",
-        "subscription_cta": "Ask for a support offer &rarr;",
         "rating_free_title": "Did this module help you?",
         "rating_free_body": "It is free, built and maintained by the Terrabit developers. If it saved you time, "
         "a rating on this page is the best way to say thanks &mdash; and it helps other Odoo users find it too. "
@@ -276,7 +275,6 @@ I18N = {
         "subscription_body": "Abonamentul de suport Terrabit include accesul la tot portofoliul nostru de module, "
         "f&#259;r&#259; achizi&#539;ie separat&#259;, &#238;mpreun&#259; cu actualizarea lor la fiecare versiune "
         "nou&#259; de Odoo &#537;i suportul dezvoltatorilor care le construiesc.",
-        "subscription_cta": "Cere&#539;i o ofert&#259; de suport &rarr;",
         "rating_free_title": "V-a ajutat acest modul?",
         "rating_free_body": "E gratuit, construit &#537;i &#238;ntre&#539;inut de programatorii Terrabit. Dac&#259; v-a economisit timp, "
         "un rating pe aceast&#259; pagin&#259; e cel mai bun mod de a ne mul&#539;umi &mdash; &#537;i &#238;i ajut&#259; pe al&#539;i utilizatori Odoo s&#259; &#238;l g&#259;seasc&#259;. "
@@ -485,25 +483,24 @@ SCOPE_NOTE = """
 SUBSCRIPTION = """
 <div class="rounded-4 px-4 py-3 mt-4 mb-3" style="background-color:#ffffff;color:%(body)s;border:2px solid %(primary)s;border-left-width:10px;">
   <h2 class="fw-bold mb-2" style="color:%(primary)s;font-size:22px;letter-spacing:-0.2px;border:none;">&#10003; %(subscription_title)s</h2>
-  <p class="mb-3" style="font-size:16px;line-height:1.55;">%(subscription_body)s</p>
-  <a href="%(contact_url)s" target="_blank" rel="noopener"
-     class="d-inline-block fw-bold text-decoration-none rounded-3"
-     style="background-color:%(primary)s;color:#ffffff;padding:10px 24px;font-size:15px;">%(subscription_cta)s</a>
+  <p class="mb-0" style="font-size:16px;line-height:1.55;">%(subscription_body)s</p>
 </div>
 """
 
 # Butonul: verde pal #DEF1DD (ca la caseta de rating) cu text verde închis, 9.7:1 pe cardul
 # închis; verdele accent cu text închis se pierdea vizual.
 SUPPORT = """
-<div class="text-center rounded-4 px-4 pt-3 pb-4 mt-4 mb-3" style="background-color:%(dark)s;color:#ffffff;">
-  <h2 class="fw-bold mb-2" style="color:#ffffff;font-size:26px;letter-spacing:-0.3px;border:none;">%(support_title)s</h2>
-  <p class="mx-auto mb-2" style="color:#bfe3cc;max-width:660px;line-height:1.6;font-size:16px;">
-     %(story_body)s</p>
-  <p class="mx-auto mb-4" style="color:#bfe3cc;max-width:660px;line-height:1.6;font-size:16px;">
-     %(support_body)s</p>
+<div class="d-md-flex align-items-center rounded-4 px-4 py-4 mt-4 mb-3" style="background-color:%(dark)s;color:#ffffff;">
+  <div class="flex-grow-1 me-md-4">
+    <h2 class="fw-bold mb-2" style="color:#ffffff;font-size:26px;letter-spacing:-0.3px;border:none;">%(support_title)s</h2>
+    <p class="mb-2" style="color:#bfe3cc;line-height:1.6;font-size:16px;">
+       %(story_body)s</p>
+    <p class="mb-3 mb-md-0" style="color:#bfe3cc;line-height:1.6;font-size:16px;">
+       %(support_body)s</p>
+  </div>
   <a href="%(contact_url)s" target="_blank" rel="noopener"
-     class="d-inline-block fw-bold text-decoration-none rounded-3"
-     style="background-color:#DEF1DD;color:%(dark)s;padding:14px 32px;font-size:15px;">%(support_cta)s</a>
+     class="d-inline-block flex-shrink-0 fw-bold text-decoration-none rounded-3"
+     style="background-color:#DEF1DD;color:%(dark)s;padding:14px 32px;font-size:15px;white-space:nowrap;">%(support_cta)s</a>
 </div>
 """
 
