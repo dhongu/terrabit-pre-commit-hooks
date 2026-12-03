@@ -480,10 +480,10 @@ SCOPE_NOTE = """
 
 # Abonamentul de suport Terrabit: clienții cu suport (implementați de noi sau preluați de la alt
 # implementator) au acces la portofoliul de module fără să le cumpere de pe Apps. Apare doar pe
-# modulele cu preț, imediat sub cererea de rating, ca să fie văzut înaintea prețului. Bordura
+# modulele cu preț, la final, înaintea notei de acoperire și a CTA-ului de suport. Bordura
 # stângă groasă și titlul mare o separă vizual de caseta de rating (același verde pal).
 SUBSCRIPTION = """
-<div class="rounded-4 px-4 py-3 mb-4" style="background-color:#ffffff;color:%(body)s;border:2px solid %(primary)s;border-left-width:10px;">
+<div class="rounded-4 px-4 py-3 mt-4 mb-3" style="background-color:#ffffff;color:%(body)s;border:2px solid %(primary)s;border-left-width:10px;">
   <h2 class="fw-bold mb-2" style="color:%(primary)s;font-size:22px;letter-spacing:-0.2px;border:none;">&#10003; %(subscription_title)s</h2>
   <p class="mb-3" style="font-size:16px;line-height:1.55;">%(subscription_body)s</p>
   <a href="%(contact_url)s" target="_blank" rel="noopener"
@@ -1561,10 +1561,10 @@ def gen_index(addon_dir, cross_sell=True, allow_ro=False, lang="en", scope_note=
         WRAP_OPEN,
         build_hero(addon_dir, manifest, lang),
         build_rating(manifest, lang),
-        (SUBSCRIPTION % strings) if manifest.get("price") else "",
         build_dependencies(addon_dir, manifest, lang),
         build_tabs(tabs, demo=build_demo(addon_dir, lang), video=build_video(addon_dir, lang)),
         build_stats(lang),
+        (SUBSCRIPTION % strings) if manifest.get("price") else "",
         (SCOPE_NOTE % strings) if scope_note else "",
         SUPPORT % strings,
         build_cross_sell(addon_dir, manifest, lang=lang, external=external) if cross_sell else "",
