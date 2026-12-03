@@ -196,7 +196,7 @@ I18N = {
         "cross_all": "All apps &rarr;",
         "deps_title": "What the price includes",
         "deps_intro_own": "Odoo Apps adds the paid modules this one needs to the same order, so the price shown "
-        "at the top of this page is the total for all of them. You pay once.",
+        "at the top of this page is the total for all of them.",
         "deps_intro_free": "This module is free. The price shown at the top of this page is that of the paid "
         "modules it needs, which Odoo Apps adds to the same order.",
         "deps_auto": "It installs itself once these modules are present, so it is not charged separately.",
@@ -268,7 +268,7 @@ I18N = {
         "cross_all": "Toate aplica&#539;iile &rarr;",
         "deps_title": "Ce include prețul",
         "deps_intro_own": "Odoo Apps adaugă în aceeași comandă modulele plătite de care are nevoie acesta, deci "
-        "prețul din partea de sus a paginii e totalul pentru toate. Plătiți o singură dată.",
+        "prețul din partea de sus a paginii e totalul pentru toate.",
         "deps_intro_free": "Modulul e gratuit. Prețul din partea de sus a paginii e al modulelor plătite de care "
         "are nevoie, pe care Odoo Apps le adaugă în aceeași comandă.",
         "deps_auto": "Se instalează singur când modulele de mai jos sunt prezente, deci nu se taxează separat.",

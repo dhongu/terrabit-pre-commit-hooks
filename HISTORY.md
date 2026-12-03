@@ -1,5 +1,11 @@
 # Istoric
 
+## 1.19.1
+
+- `tb-gen-index`: în „Ce include prețul” („What the price includes”) dispare „Plătiți o singură dată”
+  („You pay once”): nu prezentăm plata unică drept avantaj, pentru că modulele vin gratuit cu
+  abonamentul de suport Terrabit.
+
 ## 1.19.0
 
 - `tb-gen-index`: caseta abonamentului devine „Clienții cu suport Terrabit nu plătesc modulele”
