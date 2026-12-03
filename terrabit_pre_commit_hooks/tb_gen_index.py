@@ -156,6 +156,10 @@ COVERAGE_MIN = 70
 # localizare, unde publicul de pe Apps Store e românesc; restul suitelor rămân pe EN.
 # ----------------------------------------------------------------------------- #
 
+# Eticheta cardului de parteneriat: „Silver Partner” pe primul rând, în albastrul-gri al insignei
+# Odoo Silver, apoi ce facem (implementare și suport).
+SILVER_LABEL = '<span class="d-block fw-bold" style="color:#5B899E;">Silver Partner</span>%s'
+
 I18N = {
     "en": {
         "tab_overview": "Overview",
@@ -165,7 +169,7 @@ I18N = {
         "tab_versions": "Versions",
         "tab_romana": "Română",
         "stat_modules": "Modules published on Odoo Apps",
-        "stat_partner": "Odoo Partner &mdash; implementation &amp; support",
+        "stat_partner": SILVER_LABEL % "Implementation &amp; Support",
         "scope_title": "What the price covers",
         "scope_licence": "<strong>The module licence only.</strong> Assistance, installation, "
         "configuration, data migration and training are not included and are quoted separately "
@@ -213,7 +217,7 @@ I18N = {
         "subscription_body": "The Terrabit support subscription includes access to our whole module portfolio, with no "
         "separate purchase, together with upgrades to every new Odoo version and support from the developers who "
         "build them.",
-        "rating_cta": "Rate this module &darr;",
+        "rating_cta": "Leave a rating &darr;",
         "rating_free_title": "Did this module help you?",
         "rating_free_body": "It is free, built and maintained by the Terrabit developers. If it saved you time, "
         "a rating on this page is the best way to say thanks &mdash; and it helps other Odoo users find it too. "
@@ -235,7 +239,7 @@ I18N = {
         "tab_versions": "Istoric versiuni",
         "tab_romana": "Română",
         "stat_modules": "Module publicate pe Odoo Apps",
-        "stat_partner": "Partener Odoo &mdash; implementare &#537;i suport",
+        "stat_partner": SILVER_LABEL % "Implementare &#537;i suport",
         "scope_title": "Ce acoper&#259; pre&#539;ul",
         "scope_licence": "<strong>Doar licen&#539;a modulului.</strong> Asisten&#539;a, instalarea, "
         "configurarea, migrarea datelor &#537;i instruirea nu sunt incluse &#537;i se "
@@ -285,7 +289,7 @@ I18N = {
         "subscription_body": "Abonamentul de suport Terrabit include accesul la tot portofoliul nostru de module, "
         "f&#259;r&#259; achizi&#539;ie separat&#259;, &#238;mpreun&#259; cu actualizarea lor la fiecare versiune "
         "nou&#259; de Odoo &#537;i suportul dezvoltatorilor care le construiesc.",
-        "rating_cta": "Evalua&#539;i modulul &darr;",
+        "rating_cta": "L&#259;sa&#539;i o evaluare &darr;",
         "rating_free_title": "V-a ajutat acest modul?",
         "rating_free_body": "E gratuit, construit &#537;i &#238;ntre&#539;inut de programatorii Terrabit. Dac&#259; v-a economisit timp, "
         "o evaluare pe aceast&#259; pagin&#259; e cel mai bun mod de a ne mul&#539;umi &mdash; &#537;i &#238;i ajut&#259; pe al&#539;i utilizatori Odoo s&#259; &#238;l g&#259;seasc&#259;. "
@@ -463,12 +467,24 @@ STAT_IMAGE = (
     ' style="display:block;margin:-4px auto;border:none;"/>'
 )
 APPS_COUNT_SVG = "https://www.terrabit.ro/theme_terrabit/apps-count.svg"
+# Nivelul de parteneriat: logo-ul Odoo din brand assets (https://www.odoo.com/page/brand-assets),
+# servit de CDN-ul Odoo, neschimbat (culorile oficiale, spațiu liber în jur, peste 20 px înălțime).
+# SVG-ul are viewBox 919×495, cu desenul pe 621×196 la mijloc: la 160×86 desenul are 108×34 px, iar
+# marginile negative (-25 px) lasă o cutie de 36 px, ca cifra animată din cardul vecin, deci textele
+# de sub cele două carduri pornesc de la aceeași linie. Flexul centrează imaginea și când cardul e
+# mai îngust decât ea (pe telefon).
+ODOO_LOGO_SVG = "https://odoocdn.com/openerp_website/static/src/img/assets/svg/odoo_logo.svg"
+STAT_LOGO = (
+    '<div class="d-flex justify-content-center" style="margin:-25px 0;">'
+    '<img src="%(image)s" width="160" height="86" alt="%(big)s" loading="lazy"'
+    ' style="display:block;flex-shrink:0;border:none;"/></div>'
+)
 # Date factuale despre autor (numărul de module publicate și întreținute pe Apps, nivelul
 # de parteneriat), nu promoții sau reclame în sensul vendor guidelines.
-# (cifra, cheia etichetei, imaginea care o înlocuiește sau None)
+# (cifra sau textul alternativ, cheia etichetei, imaginea care o înlocuiește sau None, șablonul imaginii)
 STAT_ITEMS = [
-    ("800+", "stat_modules", APPS_COUNT_SVG),
-    ("Silver", "stat_partner", None),
+    ("800+", "stat_modules", APPS_COUNT_SVG, STAT_IMAGE),
+    ("Odoo", "stat_partner", ODOO_LOGO_SVG, STAT_LOGO),
 ]
 
 # Delimitarea comercială: ce acoperă prețul de pe Apps Store și ce nu. Blocul stă
@@ -1572,8 +1588,8 @@ def build_stats(lang="en"):
     strings = I18N[lang]
     col = max(3, 12 // max(1, len(STAT_ITEMS)))
     cards = []
-    for big, key, image in STAT_ITEMS:
-        figure = (STAT_IMAGE % {"image": image, "big": big}) if image else (STAT_TEXT % dict(TB, big=big))
+    for big, key, image, template in STAT_ITEMS:
+        figure = (template % {"image": image, "big": big}) if image else (STAT_TEXT % dict(TB, big=big))
         cards.append(STAT_CARD % dict(TB, figure=figure, small=strings[key], col=col))
     cards = "\n  ".join(cards)
     return STATS % {"cards": cards}
