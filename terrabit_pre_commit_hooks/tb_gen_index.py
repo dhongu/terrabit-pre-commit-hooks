@@ -533,13 +533,13 @@ SUPPORT = """
 # artificială a clasamentului (stimulente, cumpărări proprii) — o rugăminte simplă, fără
 # nimic la schimb, e în regulă. Textul diferă după cum modulul e gratuit sau plătit.
 RATING = """
-<div class="d-flex flex-wrap align-items-center rounded-4 px-4 py-3 mb-4" style="background-color:#DEF1DD;color:%(body)s;">
-  <span class="flex-shrink-0 me-3" style="font-size:26px;line-height:1.2;color:%(primary)s;">&#9733;</span>
-  <div class="flex-grow-1 me-md-3" style="font-size:16px;line-height:1.55;flex-basis:0;min-width:240px;">
+<div class="rounded-4 px-4 py-3 mb-4 text-center" style="background-color:#DEF1DD;color:%(body)s;">
+  <div class="mx-auto" style="font-size:16px;line-height:1.55;max-width:720px;">
+    <span style="font-size:22px;line-height:1;color:%(primary)s;vertical-align:-2px;">&#9733;</span>
     <span class="fw-bold" style="color:%(primary)s;">%(title)s</span> %(text)s
   </div>
-  <a href="#loempia-comments" class="d-inline-block mt-2 mt-md-0 flex-shrink-0 fw-bold text-decoration-none"
-     style="color:%(primary)s;white-space:nowrap;">%(cta)s</a>
+  <a href="#loempia-comments" class="d-inline-block mt-3 fw-bold text-decoration-none"
+     style="background-color:#FBB945;color:#4A3000;padding:8px 20px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(138,84,16,0.2);">&#9733; %(cta)s</a>
 </div>
 """
 

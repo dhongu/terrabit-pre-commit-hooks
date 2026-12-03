@@ -1,5 +1,11 @@
 # Istoric
 
+## 1.19.2
+
+- `tb-gen-index`: în caseta de evaluare de sub hero, textul e centrat, iar linkul „Evaluați modulul ↓”
+  („Rate this module ↓”) devine o pilulă aurie (`#FBB945`, text `#4A3000`, cu ★), centrată sub text, ca
+  să fie văzut de vizitator. La fel pe modulele gratuite și pe cele plătite (decizia lui Cozmin).
+
 ## 1.19.1
 
 - `tb-gen-index`: în „Ce include prețul” („What the price includes”) dispare „Plătiți o singură dată”
