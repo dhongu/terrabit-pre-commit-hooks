@@ -1,5 +1,24 @@
 # Istoric
 
+## 1.19.0
+
+- `tb-gen-index`: caseta abonamentului devine „Clienții cu suport Terrabit nu plătesc modulele”
+  („Terrabit support customers don't pay for the modules”): titlu mare și bordură verde groasă,
+  ca să nu se confunde cu cererea de rating; butonul rămâne doar în cardul de suport de dedesubt. Rămâne la final, înaintea notei „Ce acoperă prețul”. Textul
+  leagă accesul gratuit la module de abonamentul de suport, nu de implementarea făcută de Terrabit,
+  iar rândul „Doar licența modulului” din „Ce acoperă prețul” spune același lucru. Apare tot doar
+  pe modulele cu preț.
+- `tb-gen-index`: cardul de suport „Aveți nevoie de ajutor la implementare?” are textul aliniat la
+  stânga și butonul „Suport Terrabit” în dreapta, pe ecranele late; pe telefon butonul trece sub text.
+- `tb-gen-index`: casetă nouă „Vă lipsește o funcționalitate?” („Missing a feature?”), doar pe
+  modulele cu preț, imediat după taburi, cu link „Lăsați un comentariu ↓” la comentariile paginii
+  Apps (`#loempia-comments`): cererea se trimite înainte de achiziție; dacă e utilă și
+  altor utilizatori o putem adăuga în modul, altfel facem ofertă de adaptare. Adaptarea nu mai e
+  pomenită și în cardul de suport, care rămâne doar cu întrebările despre modul.
+- `tb-gen-index`: cererea de evaluare de sub hero are în dreapta linkul „Evaluați modulul ↓” („Rate this
+  module ↓”) către comentariile paginii Apps (`#loempia-comments`), pe modulele gratuite și pe cele plătite.
+  În textele românești, „rating” devine „evaluare”.
+
 ## 1.18.0
 
 - `tb-gen-index`: în cardul de statistici, numărul de module publicate devine imaginea animată

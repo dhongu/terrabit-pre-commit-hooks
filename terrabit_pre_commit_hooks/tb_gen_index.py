@@ -169,7 +169,7 @@ I18N = {
         "scope_title": "What the price covers",
         "scope_licence": "<strong>The module licence only.</strong> Assistance, installation, "
         "configuration, data migration and training are not included and are quoted separately "
-        "&mdash; except for Terrabit implementation customers, whose subscription covers them.",
+        "&mdash; except for Terrabit support customers, whose subscription covers them.",
         "scope_used": "<strong>These modules are not shelfware.</strong> We build and maintain them "
         "for our own Odoo implementations &mdash; they run in production at our customers, which is "
         "why they keep up with each Odoo release and with the changes ANAF publishes.",
@@ -180,8 +180,11 @@ I18N = {
         # ruperile de rând reproduc exact pagina generată înainte de unificare în suitele
         # EN, ca sincronizarea să nu rescrie sute de index.html doar pe spații
         # sub story_body, în același card: invitația la suport, urmată de buton
-        "support_body": "Questions about this module, or need it adapted to your processes?\n"
-        "     Write to us &mdash; the developers who build it will answer.",
+        "support_body": "Questions about this module? Write to us &mdash; the developers who build it will answer.",
+        "feature_title": "Missing a feature?",
+        "feature_body": "Tell us in a comment on this page before you buy. If it is useful to other users too, we can add it to the module; "
+        "if it is specific to your company, we will quote the customisation.",
+        "feature_cta": "Leave a comment &darr;",
         "support_cta": "Terrabit support &rarr;",
         # ruperile de rând reproduc pagina generată înainte, ca sincronizarea să nu rescrie
         # sute de index.html doar pe spații; titlul cardului e support_title
@@ -206,10 +209,11 @@ I18N = {
         "quality_test": "1 automated test",
         "quality_tests": "%(n)s automated tests",
         "quality_coverage": "%(p)s%% code coverage",
-        "subscription_title": "For projects implemented by Terrabit,",
-        "subscription_body": "the post-implementation subscription includes access to our module portfolio, with no "
+        "subscription_title": "Terrabit support customers don't pay for the modules",
+        "subscription_body": "The Terrabit support subscription includes access to our whole module portfolio, with no "
         "separate purchase, together with upgrades to every new Odoo version and support from the developers who "
-        "build the modules.",
+        "build them.",
+        "rating_cta": "Rate this module &darr;",
         "rating_free_title": "Did this module help you?",
         "rating_free_body": "It is free, built and maintained by the Terrabit developers. If it saved you time, "
         "a rating on this page is the best way to say thanks &mdash; and it helps other Odoo users find it too. "
@@ -235,8 +239,8 @@ I18N = {
         "scope_title": "Ce acoper&#259; pre&#539;ul",
         "scope_licence": "<strong>Doar licen&#539;a modulului.</strong> Asisten&#539;a, instalarea, "
         "configurarea, migrarea datelor &#537;i instruirea nu sunt incluse &#537;i se "
-        "contracteaz&#259; separat &mdash; cu excep&#539;ia clien&#539;ilor de implementare "
-        "Terrabit, la care sunt cuprinse &#238;n abonament.",
+        "contracteaz&#259; separat &mdash; cu excep&#539;ia clien&#539;ilor cu suport Terrabit, "
+        "la care sunt incluse &#238;n abonament.",
         "scope_used": "<strong>Modulele nu stau pe raft.</strong> Le construim &#537;i le "
         "&#238;ntre&#539;inem pentru propriile noastre implement&#259;ri Odoo &mdash; ruleaz&#259; "
         "&#238;n produc&#539;ie la clien&#539;ii no&#537;tri, de aceea &#539;in pasul cu fiecare "
@@ -246,8 +250,14 @@ I18N = {
         "de la o firm&#259; la alta, deci o instalare func&#539;ional&#259; e un exerci&#539;iu de "
         "configurare, nu doar o instalare de modul.",
         "support_title": "Ave&#539;i nevoie de ajutor la implementare?",
-        "support_body": "Ave&#539;i &#238;ntreb&#259;ri despre modul sau vre&#539;i s&#259; &#238;l adapt&#259;m "
-        "proceselor voastre? Scrie&#539;i-ne &mdash; v&#259; r&#259;spund programatorii care &#238;l dezvolt&#259;.",
+        "support_body": "Ave&#539;i &#238;ntreb&#259;ri despre modul? Scrie&#539;i-ne &mdash; v&#259; r&#259;spund "
+        "programatorii care &#238;l dezvolt&#259;.",
+        "feature_title": "V&#259; lipse&#537;te o func&#539;ionalitate?",
+        "feature_body": "Spune&#539;i-ne &#238;ntr-un comentariu pe aceast&#259; pagin&#259;, &#238;nainte de "
+        "achizi&#539;ie. Dac&#259; e util&#259; &#537;i altor utilizatori, "
+        "o putem ad&#259;uga &#238;n modul; dac&#259; e specific&#259; firmei voastre, v&#259; facem o ofert&#259; "
+        "de adaptare.",
+        "feature_cta": "L&#259;sa&#539;i un comentariu &darr;",
         "support_cta": "Suport Terrabit &rarr;",
         "story_body": "Cele peste 800 de aplica&#539;ii ale noastre de pe Odoo Apps Store sunt "
         "folosite &#238;n implement&#259;ri Odoo din Europa, America, Asia &#537;i Africa &mdash; de "
@@ -271,13 +281,14 @@ I18N = {
         "quality_test": "1 test automat",
         "quality_tests": "%(n)s teste automate",
         "quality_coverage": "acoperire cod %(p)s%%",
-        "subscription_title": "Pentru proiectele implementate de Terrabit,",
-        "subscription_body": "abonamentul postimplementare include accesul la portofoliul nostru de module, f&#259;r&#259; "
-        "achizi&#539;ie separat&#259;, &#238;mpreun&#259; cu actualizarea lor la fiecare versiune nou&#259; de Odoo "
-        "&#537;i suportul dezvoltatorilor care le construiesc.",
+        "subscription_title": "Clien&#539;ii cu suport Terrabit nu pl&#259;tesc modulele",
+        "subscription_body": "Abonamentul de suport Terrabit include accesul la tot portofoliul nostru de module, "
+        "f&#259;r&#259; achizi&#539;ie separat&#259;, &#238;mpreun&#259; cu actualizarea lor la fiecare versiune "
+        "nou&#259; de Odoo &#537;i suportul dezvoltatorilor care le construiesc.",
+        "rating_cta": "Evalua&#539;i modulul &darr;",
         "rating_free_title": "V-a ajutat acest modul?",
         "rating_free_body": "E gratuit, construit &#537;i &#238;ntre&#539;inut de programatorii Terrabit. Dac&#259; v-a economisit timp, "
-        "un rating pe aceast&#259; pagin&#259; e cel mai bun mod de a ne mul&#539;umi &mdash; &#537;i &#238;i ajut&#259; pe al&#539;i utilizatori Odoo s&#259; &#238;l g&#259;seasc&#259;. "
+        "o evaluare pe aceast&#259; pagin&#259; e cel mai bun mod de a ne mul&#539;umi &mdash; &#537;i &#238;i ajut&#259; pe al&#539;i utilizatori Odoo s&#259; &#238;l g&#259;seasc&#259;. "
         "V&#259; mul&#539;umim pentru sprijin!",
         "demo_alt": "Demonstra&#539;ie animat&#259; a modulului",
         "video_title": "Vede&#539;i prezentarea",
@@ -285,7 +296,7 @@ I18N = {
         "video_button": "Vede&#539;i pe YouTube",
         "video_lang": {"en": " (&#238;n englez&#259;)", "ro": ""},
         "rating_paid_title": "Sunte&#539;i mul&#539;umit de acest modul?",
-        "rating_paid_body": "Un rating pe aceast&#259; pagin&#259; &#238;i ajut&#259; pe al&#539;i utilizatori Odoo s&#259; &#238;l g&#259;seasc&#259; &#537;i le arat&#259; "
+        "rating_paid_body": "O evaluare pe aceast&#259; pagin&#259; &#238;i ajut&#259; pe al&#539;i utilizatori Odoo s&#259; &#238;l g&#259;seasc&#259; &#537;i le arat&#259; "
         "programatorilor no&#537;tri ce func&#539;ioneaz&#259; bine. V&#259; mul&#539;umim!",
     },
 }
@@ -476,30 +487,45 @@ SCOPE_NOTE = """
 </section>
 """
 
-# Abonamentul Terrabit: proiectele implementate de Terrabit au acces la portofoliul de module prin abonamentul
-# postimplementare (cu upgrade-uri și suport), fără să le cumpere de pe Apps. Apare doar pe modulele cu preț, înaintea notei de acoperire și a
-# CTA-ului de suport; caseta are culorile cererii de rating.
+# Abonamentul de suport Terrabit: clienții cu suport (implementați de noi sau preluați de la alt
+# implementator) au acces la portofoliul de module fără să le cumpere de pe Apps. Apare doar pe
+# modulele cu preț, la final, înaintea notei de acoperire și a CTA-ului de suport. Bordura
+# stângă groasă și titlul mare o separă vizual de caseta de rating (același verde pal).
 SUBSCRIPTION = """
-<div class="d-flex align-items-start rounded-4 px-4 py-3 mt-4 mb-3" style="background-color:#DEF1DD;color:%(body)s;">
-  <span class="flex-shrink-0 me-3" style="font-size:24px;line-height:1.2;color:%(primary)s;">&#10003;</span>
-  <div style="font-size:16px;line-height:1.55;">
-    <span class="fw-bold" style="color:%(primary)s;">%(subscription_title)s</span> %(subscription_body)s
+<div class="rounded-4 px-4 py-3 mt-4 mb-3" style="background-color:#ffffff;color:%(body)s;border:2px solid %(primary)s;border-left-width:10px;">
+  <h2 class="fw-bold mb-2" style="color:%(primary)s;font-size:22px;letter-spacing:-0.2px;border:none;">&#10003; %(subscription_title)s</h2>
+  <p class="mb-0" style="font-size:16px;line-height:1.55;">%(subscription_body)s</p>
+</div>
+"""
+
+# Cererea de funcționalitate: pe modulele cu preț, imediat după taburi, unde cititorul tocmai a
+# văzut ce face modulul. Casetă mică, pe un rând, fără iconiță, cu link la comentariile paginii
+# Apps (#loempia-comments, ancora secțiunii „Please log in to comment”); adaptarea
+# apare doar aici, nu și în cardul de suport.
+FEATURE_REQUEST = """
+<div class="d-md-flex align-items-center rounded-4 px-4 py-3 mt-4 mb-3 border" style="color:%(body)s;">
+  <div class="flex-grow-1 me-md-3" style="font-size:16px;line-height:1.55;">
+    <span class="fw-bold" style="color:%(primary)s;">%(feature_title)s</span> %(feature_body)s
   </div>
+  <a href="#loempia-comments" class="d-inline-block mt-2 mt-md-0 flex-shrink-0 fw-bold text-decoration-none"
+     style="color:%(primary)s;white-space:nowrap;">%(feature_cta)s</a>
 </div>
 """
 
 # Butonul: verde pal #DEF1DD (ca la caseta de rating) cu text verde închis, 9.7:1 pe cardul
 # închis; verdele accent cu text închis se pierdea vizual.
 SUPPORT = """
-<div class="text-center rounded-4 px-4 pt-3 pb-4 mt-4 mb-3" style="background-color:%(dark)s;color:#ffffff;">
-  <h2 class="fw-bold mb-2" style="color:#ffffff;font-size:26px;letter-spacing:-0.3px;border:none;">%(support_title)s</h2>
-  <p class="mx-auto mb-2" style="color:#bfe3cc;max-width:660px;line-height:1.6;font-size:16px;">
-     %(story_body)s</p>
-  <p class="mx-auto mb-4" style="color:#bfe3cc;max-width:660px;line-height:1.6;font-size:16px;">
-     %(support_body)s</p>
+<div class="d-md-flex align-items-center rounded-4 px-4 py-4 mt-4 mb-3" style="background-color:%(dark)s;color:#ffffff;">
+  <div class="flex-grow-1 me-md-4">
+    <h2 class="fw-bold mb-2" style="color:#ffffff;font-size:26px;letter-spacing:-0.3px;border:none;">%(support_title)s</h2>
+    <p class="mb-2" style="color:#bfe3cc;line-height:1.6;font-size:16px;">
+       %(story_body)s</p>
+    <p class="mb-3 mb-md-0" style="color:#bfe3cc;line-height:1.6;font-size:16px;">
+       %(support_body)s</p>
+  </div>
   <a href="%(contact_url)s" target="_blank" rel="noopener"
-     class="d-inline-block fw-bold text-decoration-none rounded-3"
-     style="background-color:#DEF1DD;color:%(dark)s;padding:14px 32px;font-size:15px;">%(support_cta)s</a>
+     class="d-inline-block flex-shrink-0 fw-bold text-decoration-none rounded-3"
+     style="background-color:#DEF1DD;color:%(dark)s;padding:14px 32px;font-size:15px;white-space:nowrap;">%(support_cta)s</a>
 </div>
 """
 
@@ -507,11 +533,13 @@ SUPPORT = """
 # artificială a clasamentului (stimulente, cumpărări proprii) — o rugăminte simplă, fără
 # nimic la schimb, e în regulă. Textul diferă după cum modulul e gratuit sau plătit.
 RATING = """
-<div class="d-flex align-items-start rounded-4 px-4 py-3 mb-4" style="background-color:#DEF1DD;color:%(body)s;">
+<div class="d-flex flex-wrap align-items-center rounded-4 px-4 py-3 mb-4" style="background-color:#DEF1DD;color:%(body)s;">
   <span class="flex-shrink-0 me-3" style="font-size:26px;line-height:1.2;color:%(primary)s;">&#9733;</span>
-  <div style="font-size:16px;line-height:1.55;">
+  <div class="flex-grow-1 me-md-3" style="font-size:16px;line-height:1.55;flex-basis:0;min-width:240px;">
     <span class="fw-bold" style="color:%(primary)s;">%(title)s</span> %(text)s
   </div>
+  <a href="#loempia-comments" class="d-inline-block mt-2 mt-md-0 flex-shrink-0 fw-bold text-decoration-none"
+     style="color:%(primary)s;white-space:nowrap;">%(cta)s</a>
 </div>
 """
 
@@ -1533,7 +1561,9 @@ def build_dependencies(addon_dir, manifest, lang="en"):
 def build_rating(manifest, lang="en"):
     strings = I18N[lang]
     kind = "paid" if manifest.get("price") else "free"
-    return RATING % dict(TB, title=strings[f"rating_{kind}_title"], text=strings[f"rating_{kind}_body"])
+    return RATING % dict(
+        TB, title=strings[f"rating_{kind}_title"], text=strings[f"rating_{kind}_body"], cta=strings["rating_cta"]
+    )
 
 
 def build_stats(lang="en"):
@@ -1559,6 +1589,7 @@ def gen_index(addon_dir, cross_sell=True, allow_ro=False, lang="en", scope_note=
         build_rating(manifest, lang),
         build_dependencies(addon_dir, manifest, lang),
         build_tabs(tabs, demo=build_demo(addon_dir, lang), video=build_video(addon_dir, lang)),
+        (FEATURE_REQUEST % strings) if manifest.get("price") else "",
         build_stats(lang),
         (SUBSCRIPTION % strings) if manifest.get("price") else "",
         (SCOPE_NOTE % strings) if scope_note else "",
