@@ -213,10 +213,10 @@ I18N = {
         "quality_test": "1 automated test",
         "quality_tests": "%(n)s automated tests",
         "quality_coverage": "%(p)s%% code coverage",
-        "subscription_title": "Terrabit support customers don't pay for the modules",
-        "subscription_body": "The Terrabit support subscription includes access to our whole module portfolio, with no "
-        "separate purchase, together with upgrades to every new Odoo version and support from the developers who "
-        "build them.",
+        "subscription_title": "Included in the Terrabit support subscription",
+        "subscription_body": "If Terrabit is your Odoo implementation partner, your support subscription gives you "
+        "this module and every other Terrabit module at no extra cost, kept up to date with each new Odoo version "
+        "and supported by the developers who build them.",
         "rating_cta": "Leave a rating &darr;",
         "rating_free_title": "Did this module help you?",
         "rating_free_body": "It is free, built and maintained by the Terrabit developers. If it saved you time, "
@@ -285,10 +285,11 @@ I18N = {
         "quality_test": "1 test automat",
         "quality_tests": "%(n)s teste automate",
         "quality_coverage": "acoperire cod %(p)s%%",
-        "subscription_title": "Clien&#539;ii cu suport Terrabit nu pl&#259;tesc modulele",
-        "subscription_body": "Abonamentul de suport Terrabit include accesul la tot portofoliul nostru de module, "
-        "f&#259;r&#259; achizi&#539;ie separat&#259;, &#238;mpreun&#259; cu actualizarea lor la fiecare versiune "
-        "nou&#259; de Odoo &#537;i suportul dezvoltatorilor care le construiesc.",
+        "subscription_title": "Inclus &#238;n abonamentul de suport Terrabit",
+        "subscription_body": "Dac&#259; Terrabit este partenerul vostru de implementare Odoo, abonamentul de suport "
+        "v&#259; d&#259; acest modul &#537;i toate celelalte module Terrabit f&#259;r&#259; cost suplimentar, "
+        "actualizate la fiecare versiune nou&#259; de Odoo &#537;i sus&#539;inute de programatorii care le "
+        "construiesc.",
         "rating_cta": "L&#259;sa&#539;i o evaluare &darr;",
         "rating_free_title": "V-a ajutat acest modul?",
         "rating_free_body": "E gratuit, construit &#537;i &#238;ntre&#539;inut de programatorii Terrabit. Dac&#259; v-a economisit timp, "
@@ -503,8 +504,10 @@ SCOPE_NOTE = """
 </section>
 """
 
-# Abonamentul de suport Terrabit: clienții cu suport (implementați de noi sau preluați de la alt
-# implementator) au acces la portofoliul de module fără să le cumpere de pe Apps. Apare doar pe
+# Abonamentul de suport Terrabit: companiile care au Terrabit ca partener de implementare Odoo
+# (implementate de noi sau preluate de la alt implementator) au acces la portofoliul de module
+# fără cost suplimentar (Cozmin, 04.12.2026: „fără cost suplimentar”, nu „nu plătesc”, ca să nu
+# contrazică prețul de pe pagină). Apare doar pe
 # modulele cu preț, la final, înaintea notei de acoperire și a CTA-ului de suport. Bordura
 # stângă groasă și titlul mare o separă vizual de caseta de rating (același verde pal).
 SUBSCRIPTION = """
@@ -528,8 +531,8 @@ FEATURE_REQUEST = """
 </div>
 """
 
-# Butonul: verde pal #DEF1DD (ca la caseta de rating) cu text verde închis, 9.7:1 pe cardul
-# închis; verdele accent cu text închis se pierdea vizual.
+# Butonul: alb cu text verde închis (Cozmin, 04.12.2026: contrast mai bun decât pe verde pal);
+# verdele accent cu text închis se pierdea vizual.
 SUPPORT = """
 <div class="d-md-flex align-items-center rounded-4 px-4 py-4 mt-4 mb-3" style="background-color:%(dark)s;color:#ffffff;">
   <div class="flex-grow-1 me-md-4">
@@ -541,7 +544,7 @@ SUPPORT = """
   </div>
   <a href="%(contact_url)s" target="_blank" rel="noopener"
      class="d-inline-block flex-shrink-0 fw-bold text-decoration-none rounded-3"
-     style="background-color:#DEF1DD;color:%(dark)s;padding:14px 32px;font-size:15px;white-space:nowrap;">%(support_cta)s</a>
+     style="background-color:#ffffff;color:%(dark)s;padding:14px 32px;font-size:15px;white-space:nowrap;">%(support_cta)s</a>
 </div>
 """
 
@@ -642,14 +645,25 @@ DEPS_CLOSE = "</section>\n"
 # lista imbricată lipită de titlu; aceleași setări pentru toate grilele (Key Features, Benefits...).
 UL_GRID = "list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"
 CARD = "border rounded-3 px-3 py-2 h-100"
-# Fiecare card primește o iconiță Font Awesome pe pătrat verde pal, aleasă după cuvintele
-# din textul cardului (FEATURE_ICONS, vezi feature_icon); fără potrivire, bifa.
-CARD_ICON = "flex-shrink-0 text-center rounded-3 d-inline-block me-2"
+# Fiecare card primește o iconiță Font Awesome pe cerc mov Odoo, cu glifă albă (varianta I,
+# Cozmin, 04.12.2026), aleasă după cuvintele din textul cardului (FEATURE_ICONS, vezi
+# feature_icon); fără potrivire, bifa. Spațiul până la text e inline: pe Apps `me-2` nu se
+# aplică și textul se lipea de iconiță.
+CARD_ICON = "flex-shrink-0 text-center d-inline-block"
 CARD_ICON_STYLE = (
-    f"background-color:{PALE};color:{TB['primary']};width:30px;height:30px;line-height:30px;font-size:15px;"
+    "background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;"
+    "border-radius:50%;margin-right:12px;"
 )
 FEATURE_ICON_DEFAULT = "check"
 FEATURE_ICONS = [
+    # reguli specifice, înaintea celor generale: drepturi, arhivă, conformitate, export/import
+    (r"\b(users? must|must be assigned|access rights|permission)", "lock"),
+    (r"\b(kept in|archive|arhiv)", "archive"),
+    (r"\b(requirement|complian|legisla|cerint|romanian (fiscal|legal|accounting)|locali[sz]ation\b|localizare)",
+     "balance-scale"),
+    (r"\b(stoc|stock)\b", "cubes"),
+    (r"\b(export)", "upload"),
+    (r"\b(import)", "download"),
     (r"\b(e-?factura|e-?invoic|ubl|cius|spv|anaf|e-?transport|saf-?t|d39\d|d300|d112)", "university"),
     (r"\b(vat|tva|tax|tax[ae]|fiscal)", "percent"),
     (r"\b(invoice|invoic|factur|bill)", "file-text-o"),
@@ -666,7 +680,7 @@ FEATURE_ICONS = [
     (r"\b(website|e-?commerce|shop|magazin|portal)", "globe"),
     (r"\b(report|raport|dashboard|analys|analiz|statistic|kpi|chart)", "bar-chart"),
     (r"\b(print|tipar|pdf|qweb|label|etichet)", "print"),
-    (r"\b(import|export|excel|xlsx|csv|xml|json)", "exchange"),
+    (r"\b(excel|xlsx|csv|xml|json)", "exchange"),
     (r"\b(api|sync|sincron|connector|conector|integrat|webhook|marketplace)", "plug"),
     (r"\b(email|e-mail|mail|message|mesaj|notif|sms|whatsapp)", "envelope-o"),
     (r"\b(schedul|cron|automat|planific|recurr)", "clock-o"),
@@ -686,23 +700,43 @@ FEATURE_ICONS = [
 ]
 
 
-def feature_icon(html_text):
+# O alternativă la iconița vecinului contează doar dacă apare la începutul textului.
+FEATURE_ICON_ALT_WINDOW = 60
+
+
+def ranked_icons(html_text):
+    """Iconițele potrivite cu textul unui card, ca (poziție, iconiță), de la cea mai devreme.
+
+    Entitățile HTML (diacriticele din tabul Română) se decodează înainte de potrivire."""
+    text = _norm(html_mod.unescape(html_text))
+    hits = []
+    for order, (pattern, icon) in enumerate(FEATURE_ICONS):
+        m = re.search(pattern, text)
+        if m:
+            hits.append((m.start(), order, icon))
+    return [(start, icon) for start, _order, icon in sorted(hits)]
+
+
+def feature_icon(html_text, recent=()):
     """Iconița Font Awesome potrivită cu textul unui card (fără tag-uri, fără diacritice).
 
     Câștigă cuvântul-cheie care apare cel mai devreme în text — subiectul cardului stă de
     obicei la început („Additional vehicle data: ... serial number” → mașină, nu stoc); la
-    egalitate, ordinea din FEATURE_ICONS."""
-    text = _norm(html_text)
-    best = None
-    for order, (pattern, icon) in enumerate(FEATURE_ICONS):
-        m = re.search(pattern, text)
-        if m and (best is None or (m.start(), order) < best[:2]):
-            best = (m.start(), order, icon)
-    return best[2] if best else FEATURE_ICON_DEFAULT
+    egalitate, ordinea din FEATURE_ICONS. `recent` sunt iconițele vecinilor din grilă (cel din
+    stânga și cel de deasupra): dacă textul are o altă potrivire în primele
+    FEATURE_ICON_ALT_WINDOW caractere, o ia pe aceea, ca două carduri alăturate să nu arate la fel."""
+    options = ranked_icons(html_text)
+    if not options:
+        return FEATURE_ICON_DEFAULT
+    first = options[0][1]
+    for start, icon in options:
+        if icon not in recent and (start <= FEATURE_ICON_ALT_WINDOW or icon == first):
+            return icon
+    return first
 
 
-def _card_icon(html_text):
-    return f'<span class="{CARD_ICON}" style="{CARD_ICON_STYLE}">{_fa(feature_icon(html_text), "")}</span>'
+def _card_icon(icon):
+    return f'<span class="{CARD_ICON}" style="{CARD_ICON_STYLE}">{_fa(icon, "")}</span>'
 SUB_UL = "ps-3 mt-1 mb-0"
 SUB_LI = "small"
 
@@ -897,6 +931,7 @@ def _style_sublists(content):
 
 def _render_cards(inner, top):
     parts = []
+    used = []
     for s, e in top:
         cm = re.match(r"<li\b[^>]*>(.*)</li>\s*$", inner[s:e], re.S)
         raw = cm.group(1) if cm else inner[s:e]
@@ -905,14 +940,16 @@ def _render_cards(inner, top):
         if dm:
             lead = dm.group(1).strip()
             rest = _style_sublists(dm.group(2).strip())
+            used.append(feature_icon(lead, recent=used[-2:]))
             parts.append(
-                f'<li class="col"><div class="{CARD} d-flex align-items-start">{_card_icon(lead)}'
+                f'<li class="col"><div class="{CARD} d-flex align-items-start">{_card_icon(used[-1])}'
                 f'<div><span class="fw-bold">{lead}</span><div>{rest}</div></div></div></li>'
             )
         else:
             content = _style_sublists(raw)
+            used.append(feature_icon(content, recent=used[-2:]))
             parts.append(
-                f'<li class="col"><div class="{CARD} d-flex align-items-start">{_card_icon(content)}'
+                f'<li class="col"><div class="{CARD} d-flex align-items-start">{_card_icon(used[-1])}'
                 f"<div>{content}</div></div></li>"
             )
     return "".join(parts)
@@ -947,8 +984,35 @@ def normalize_list_indent(md_text):
     return re.sub(r"(?m)^ {2,3}(?=(?:[-*+]|\d+\.) )", "    ", md_text)
 
 
+# Triunghiul ⚠️ rămâne doar la titlurile care spun ce NU face modulul (Cozmin, 04.12.2026);
+# la celelalte titluri bold („Scope and Limitations”, „Limite”) devine busola 🧭, mai neutră.
+WARNING_HEADING_RE = re.compile(r"(<p><strong>)\s*\u26a0\ufe0f?\s*(.*?)(</strong></p>)", re.S)
+WARNING_KEEP_RE = re.compile(r"\b(not|nu|don'?t|doesn'?t|cannot|won'?t)\b", re.I)
+SCOPE_EMOJI = "\U0001f9ed"
+# „What the module does” / „Ce face”: ✨ mic și galben se vedea greu; bifa verde ✅ face pereche
+# clară cu ⚠️ de la „does NOT do” (Cozmin, 04.12.2026, varianta A).
+DOES_HEADING_RE = re.compile(r"(<p><strong>)\s*\u2728\ufe0f?\s*(.*?)(</strong></p>)", re.S)
+DOES_TITLE_RE = re.compile(r"\b(what the module does|what it does|ce face)\b")
+DOES_EMOJI = "\u2705"
+
+
+def soften_warning_headings(rendered):
+    def warn(m):
+        if WARNING_KEEP_RE.search(_norm(m.group(2))):
+            return m.group(0)
+        return f"{m.group(1)}{SCOPE_EMOJI} {m.group(2)}{m.group(3)}"
+
+    def does(m):
+        text = _norm(m.group(2))
+        if not DOES_TITLE_RE.search(text) or WARNING_KEEP_RE.search(text):
+            return m.group(0)
+        return f"{m.group(1)}{DOES_EMOJI} {m.group(2)}{m.group(3)}"
+
+    return DOES_HEADING_RE.sub(does, WARNING_HEADING_RE.sub(warn, rendered))
+
+
 def render_markdown(md_text):
-    return markdown.markdown(normalize_list_indent(md_text), extensions=MD_EXTENSIONS)
+    return soften_warning_headings(markdown.markdown(normalize_list_indent(md_text), extensions=MD_EXTENSIONS))
 
 
 # ----------------------------------------------------------------------------- #
