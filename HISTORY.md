@@ -1,5 +1,18 @@
 # Istoric
 
+## 1.22.0
+
+- `tb-gen-index`: la modulele cu tab Română, blocul de sub descriere (cererea de funcționalitate, statisticile,
+  caseta de abonament, nota de acoperire și caseta de suport) intră la finalul fiecărui tab: în română în tabul
+  Română, în limba paginii în celelalte. Pagina Apps nu are comutator de limbă, așa că tabul Română e acum
+  integral în română (decizia lui Cozmin). Lista „More apps by Terrabit” rămâne o singură dată, sub taburi.
+  Modulele fără tab Română rămân neschimbate.
+- `build_footer(manifest, lang, scope_note)`: blocul de jos, separat din `gen_index`; `build_tabs` primește
+  `footers` ({cheie tab: html}).
+- Caseta de abonament: abonamentul include „the right to use” („dreptul de folosință”) pentru modulele
+  Terrabit, „with no separate purchase” („fără o achiziție separată”), în loc de „gives you this module”:
+  Terrabit nu dă modulul, ci dreptul de a-l folosi.
+
 ## 1.21.0
 
 - `tb-gen-index`: iconițele din carduri stau pe un cerc mov Odoo (`#714B67`) cu glifă albă, de 34 px, în loc
