@@ -99,6 +99,53 @@ class TestStoreDesign(unittest.TestCase):
         self.assertEqual(tb_gen_index.feature_icon("Generate the <strong>e-Factura</strong> XML"), "university")
         self.assertEqual(tb_gen_index.feature_icon("Steps: ordered activities"), "check")
 
+    def test_feature_icon_export_import_archive_lock(self):
+        fi = tb_gen_index.feature_icon
+        self.assertEqual(fi("Allows exporting data from Odoo to be imported into SAGA"), "upload")
+        self.assertEqual(fi("Allows importing data from SAGA"), "download")
+        self.assertEqual(fi("Every export is kept in SAGA Exports: the ZIP archive"), "upload")
+        self.assertEqual(fi("For Odoo Community, users must be assigned to the group"), "lock")
+        self.assertEqual(fi("Supports both XML and DBF formats"), "exchange")
+
+    def test_feature_icon_avoids_neighbours(self):
+        fi = tb_gen_index.feature_icon
+        self.assertEqual(fi("Every export is kept in SAGA Exports: the ZIP archive", recent=["upload"]), "archive")
+        # fără alternativă în primele caractere, păstrează iconița, chiar dacă o are vecinul
+        self.assertEqual(fi("Taxes " + "x" * 80 + " invoice", recent=["percent"]), "percent")
+
+    def test_feature_icon_decodes_romanian_entities(self):
+        self.assertEqual(tb_gen_index.feature_icon("Respect&#259; cerin&#539;ele legale"), "balance-scale")
+
+    def test_cards_use_odoo_purple_with_inline_gap(self):
+        html = tb_gen_index.style_feature_lists(tb_gen_index.render_markdown("- Export A\n- Import B\n- Kept in C archive\n"))
+        self.assertIn("background-color:#714B67;color:#ffffff", html)
+        self.assertIn("margin-right:12px", html)
+        self.assertNotIn("me-2", html)
+        self.assertEqual(html.count("fa-upload"), 1)
+
+    def test_warning_kept_only_on_does_not_headings(self):
+        out = tb_gen_index.render_markdown(
+            "**\u26a0\ufe0f Scope and Limitations**\n\n**\u26a0\ufe0f What the module does NOT do:**\n"
+        )
+        self.assertIn("\U0001f9ed Scope and Limitations", out)
+        self.assertIn("\u26a0\ufe0f What the module does NOT do:", out)
+        self.assertNotIn("\u26a0\ufe0f Scope", out)
+
+    def test_does_heading_gets_green_check(self):
+        out = tb_gen_index.render_markdown(
+            "**\u2728 What the module does:**\n\n**\u2728 Ce face modulul:**\n\n**\u2728 Key Features**\n"
+        )
+        self.assertIn("\u2705 What the module does:", out)
+        self.assertIn("\u2705 Ce face modulul:", out)
+        self.assertIn("\u2728 Key Features", out)
+
+    def test_subscription_and_support_button(self):
+        en = tb_gen_index.I18N["en"]
+        self.assertIn("Terrabit is your Odoo implementation partner", en["subscription_body"])
+        self.assertIn("no extra cost", en["subscription_body"])
+        self.assertNotIn("don't pay", en["subscription_title"])
+        self.assertIn("background-color:#ffffff;color:%(dark)s", tb_gen_index.SUPPORT)
+
     def test_marker_only_on_plain_titles(self):
         plain = tb_gen_index.marker_title("Key Features")
         self.assertTrue(plain.startswith("Key <span"))

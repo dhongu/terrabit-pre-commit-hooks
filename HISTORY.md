@@ -1,5 +1,23 @@
 # Istoric
 
+## 1.21.0
+
+- `tb-gen-index`: iconițele din carduri stau pe un cerc mov Odoo (`#714B67`) cu glifă albă, de 34 px, în loc
+  de pătratul verde pal; spațiul de 12 px până la text e scris inline, pentru că pe Apps `me-2` nu se aplica
+  și textul se lipea de iconiță (varianta I, decizia lui Cozmin).
+- `FEATURE_ICONS`: reguli noi, puse primele: export ↑ (`upload`), import ↓ (`download`), arhivă (`archive`),
+  drepturi de acces (`lock`), conformitate și localizare (`balance-scale`), stoc (`cubes`); `exchange` rămâne
+  doar pentru formate de fișier (XML, CSV, Excel, JSON).
+- `feature_icon(text, recent)`: într-o grilă, un card nu ia iconița vecinului din stânga sau de deasupra dacă
+  textul are altă potrivire în primele 60 de caractere. Textul se decodează (`html.unescape`) înainte de
+  potrivire, ca diacriticele din tabul Română să fie recunoscute.
+- Titlurile bold din descriere: ⚠️ rămâne doar la cele care spun ce NU face modulul; „Scope and
+  Limitations” și „Limite” primesc busola 🧭, iar „What the module does” / „Ce face” primesc ✅ în loc de ✨.
+- Caseta de abonament: „Included in the Terrabit support subscription” („Inclus în abonamentul de suport
+  Terrabit”), adresată companiilor care au Terrabit ca partener de implementare Odoo, cu „fără cost
+  suplimentar” în loc de „nu plătesc”, ca să nu contrazică prețul de pe pagină.
+- Butonul „Terrabit support” din caseta de suport e alb cu text verde închis, pentru contrast mai bun.
+
 ## 1.20.0
 
 - `tb-gen-index`: în cardul de statistici, nivelul de parteneriat nu mai e cuvântul „Silver”, ci logo-ul
