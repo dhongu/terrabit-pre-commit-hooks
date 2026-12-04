@@ -214,9 +214,9 @@ I18N = {
         "quality_tests": "%(n)s automated tests",
         "quality_coverage": "%(p)s%% code coverage",
         "subscription_title": "Included in the Terrabit support subscription",
-        "subscription_body": "If Terrabit is your Odoo implementation partner, your support subscription gives you "
-        "this module and every other Terrabit module at no extra cost, kept up to date with each new Odoo version "
-        "and supported by the developers who build them.",
+        "subscription_body": "If Terrabit is your Odoo implementation partner, your support subscription includes the "
+        "right to use this module and every other Terrabit module, with no separate purchase. The modules are kept up "
+        "to date with each new Odoo version and supported by the developers who build them.",
         "rating_cta": "Leave a rating &darr;",
         "rating_free_title": "Did this module help you?",
         "rating_free_body": "It is free, built and maintained by the Terrabit developers. If it saved you time, "
@@ -287,9 +287,9 @@ I18N = {
         "quality_coverage": "acoperire cod %(p)s%%",
         "subscription_title": "Inclus &#238;n abonamentul de suport Terrabit",
         "subscription_body": "Dac&#259; Terrabit este partenerul vostru de implementare Odoo, abonamentul de suport "
-        "v&#259; d&#259; acest modul &#537;i toate celelalte module Terrabit f&#259;r&#259; cost suplimentar, "
-        "actualizate la fiecare versiune nou&#259; de Odoo &#537;i sus&#539;inute de programatorii care le "
-        "construiesc.",
+        "include dreptul de folosin&#539;&#259; pentru acest modul &#537;i pentru toate celelalte module Terrabit, "
+        "f&#259;r&#259; o achizi&#539;ie separat&#259;. Modulele sunt actualizate la fiecare versiune nou&#259; de "
+        "Odoo &#537;i sus&#539;inute de programatorii care le construiesc.",
         "rating_cta": "L&#259;sa&#539;i o evaluare &darr;",
         "rating_free_title": "V-a ajutat acest modul?",
         "rating_free_body": "E gratuit, construit &#537;i &#238;ntre&#539;inut de programatorii Terrabit. Dac&#259; v-a economisit timp, "
@@ -506,8 +506,8 @@ SCOPE_NOTE = """
 
 # Abonamentul de suport Terrabit: companiile care au Terrabit ca partener de implementare Odoo
 # (implementate de noi sau preluate de la alt implementator) au acces la portofoliul de module
-# fără cost suplimentar (Cozmin, 04.12.2026: „fără cost suplimentar”, nu „nu plătesc”, ca să nu
-# contrazică prețul de pe pagină). Apare doar pe
+# fără o achiziție separată. Textul spune „dreptul de folosință” (Cozmin, 04.12.2026): Terrabit nu dă
+# modulul, ci dreptul de a-l folosi; „nu plătesc” ar fi contrazis prețul de pe pagină. Apare doar pe
 # modulele cu preț, la final, înaintea notei de acoperire și a CTA-ului de suport. Bordura
 # stângă groasă și titlul mare o separă vizual de caseta de rating (același verde pal).
 SUBSCRIPTION = """
@@ -1423,9 +1423,10 @@ EYEBROW = (
 )
 
 
-def build_tabs(tabs, demo="", video=""):
+def build_tabs(tabs, demo="", video="", footers=None):
     """Taburile paginii; ``demo`` (blocul GIF-ului) intră primul în Overview, sub titlul lui,
-    iar ``video`` (filmul YouTube) la finalul Overview, după descriere."""
+    iar ``video`` (filmul YouTube) la finalul Overview, după descriere. ``footers`` ({cheie tab:
+    html}, opțional) e blocul de jos al paginii, pus la finalul fiecărui tab în limba lui."""
     if not tabs:
         return ""
     panes = []
@@ -1438,6 +1439,8 @@ def build_tabs(tabs, demo="", video=""):
         body = build_panel_body(key, md_text)
         if key == "overview":
             body = demo + body + video
+        if footers:
+            body = body + "\n" + footers.get(key, footers["default"])
         panes.append(
             PANEL
             % {
@@ -1659,21 +1662,36 @@ def build_stats(lang="en"):
     return STATS % {"cards": cards}
 
 
-def gen_index(addon_dir, cross_sell=True, allow_ro=False, lang="en", scope_note=False, external=()):
-    manifest = read_manifest(addon_dir)
-    tabs = build_tab_sources(addon_dir, manifest, allow_ro=allow_ro, lang=lang)
+def build_footer(manifest, lang="en", scope_note=False):
+    """Blocul de sub descriere: cerere de funcționalitate, statistici, abonament, acoperirea prețului, suport."""
     strings = dict(TB, **I18N[lang])
     parts = [
-        WRAP_OPEN,
-        build_hero(addon_dir, manifest, lang),
-        build_rating(manifest, lang),
-        build_dependencies(addon_dir, manifest, lang),
-        build_tabs(tabs, demo=build_demo(addon_dir, lang), video=build_video(addon_dir, lang)),
         (FEATURE_REQUEST % strings) if manifest.get("price") else "",
         build_stats(lang),
         (SUBSCRIPTION % strings) if manifest.get("price") else "",
         (SCOPE_NOTE % strings) if scope_note else "",
         SUPPORT % strings,
+    ]
+    return "\n".join(p for p in parts if p)
+
+
+def gen_index(addon_dir, cross_sell=True, allow_ro=False, lang="en", scope_note=False, external=()):
+    manifest = read_manifest(addon_dir)
+    tabs = build_tab_sources(addon_dir, manifest, allow_ro=allow_ro, lang=lang)
+    footer = build_footer(manifest, lang, scope_note)
+    # Apps Store nu are comutator de limbă: la modulele cu tab Română, blocul de jos intră în fiecare
+    # tab, în română în tabul Română și în limba paginii în rest (Cozmin, 04.12.2026). Fără tab Română,
+    # rămâne o singură dată, sub taburi.
+    footers = None
+    if len(tabs) > 1 and any(key == "romana" for key, _t, _m in tabs):
+        footers = {"default": footer, "romana": build_footer(manifest, "ro", scope_note)}
+    parts = [
+        WRAP_OPEN,
+        build_hero(addon_dir, manifest, lang),
+        build_rating(manifest, lang),
+        build_dependencies(addon_dir, manifest, lang),
+        build_tabs(tabs, demo=build_demo(addon_dir, lang), video=build_video(addon_dir, lang), footers=footers),
+        "" if footers else footer,
         build_cross_sell(addon_dir, manifest, lang=lang, external=external) if cross_sell else "",
         "</div>\n",
     ]

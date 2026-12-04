@@ -142,9 +142,25 @@ class TestStoreDesign(unittest.TestCase):
     def test_subscription_and_support_button(self):
         en = tb_gen_index.I18N["en"]
         self.assertIn("Terrabit is your Odoo implementation partner", en["subscription_body"])
-        self.assertIn("no extra cost", en["subscription_body"])
+        self.assertIn("right to use", en["subscription_body"])
+        self.assertIn("dreptul de folosin", tb_gen_index.I18N["ro"]["subscription_body"])
         self.assertNotIn("don't pay", en["subscription_title"])
         self.assertIn("background-color:#ffffff;color:%(dark)s", tb_gen_index.SUPPORT)
+
+    def test_footer_in_each_tab_when_romanian_tab_exists(self):
+        manifest = {"price": 10, "version": "20.0.1.0.0"}
+        tabs = [("overview", "Overview", "Text"), ("romana", "Rom\u00e2n\u0103", "Text RO")]
+        footers = {
+            "default": tb_gen_index.build_footer(manifest, "en"),
+            "romana": tb_gen_index.build_footer(manifest, "ro"),
+        }
+        html = tb_gen_index.build_tabs(tabs, footers=footers)
+        overview, romana = html.split('id="tb-panel-romana"')
+        self.assertIn("Included in the Terrabit support subscription", overview)
+        self.assertNotIn("Inclus", overview)
+        self.assertIn("Inclus &#238;n abonamentul de suport Terrabit", romana)
+        self.assertIn("Suport Terrabit", romana)
+        self.assertNotIn("Included in the Terrabit", romana)
 
     def test_marker_only_on_plain_titles(self):
         plain = tb_gen_index.marker_title("Key Features")
