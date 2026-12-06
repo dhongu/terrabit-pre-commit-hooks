@@ -1054,7 +1054,20 @@ def build_quality(stats, lang="en"):
 
 
 def is_data_only(addon_dir):
-    """Modul fără cod Python (fără `__init__.py`): se importă ca zip și pe Odoo Online."""
+    """Modul importabil pe Odoo Online (Apps > Import Module).
+
+    Marcajul canonic e `"online": true` în `static/description/banner.json`: modulele Online
+    păstrează un `__init__.py` gol (manifestoo le respinge altfel), pe care Import Module îl
+    ignoră. Fără marcaj, rămâne regula veche: modul fără `__init__.py`.
+    """
+    banner = os.path.join(addon_dir, "static", "description", "banner.json")
+    if os.path.isfile(banner):
+        try:
+            with open(banner, encoding="utf-8") as handle:
+                if json.load(handle).get("online") is True:
+                    return True
+        except (OSError, ValueError, AttributeError):
+            pass
     return not os.path.isfile(os.path.join(addon_dir, "__init__.py"))
 
 
@@ -1157,8 +1170,8 @@ def build_badges(manifest, lang="en", data_only=False, languages=None, eu=False)
         codes = " &middot; ".join(html_mod.escape(c.upper()) for c in languages)
         items.append((BADGE, _fa("language") + codes))
     # modulele terțe cu cod Python nu rulează pe Odoo Online (Apps FAQ): găzduirea e
-    # Odoo.sh și on-premise. Excepție: modulele fără Python (doar date, fără `__init__.py`),
-    # care se încarcă pe Odoo Online prin Apps > Import Module (`base_import_module`).
+    # Odoo.sh și on-premise. Excepție: modulele Online (`"online": true` în banner.json sau
+    # fără `__init__.py`), care se încarcă pe Odoo Online prin Apps > Import Module (`base_import_module`).
     key = "badge_hosting_online" if data_only else "badge_hosting"
     items.append((BADGE, _fa("cloud") + I18N[lang][key]))
     license_ = manifest.get("license")

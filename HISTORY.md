@@ -1,5 +1,12 @@
 # Istoric
 
+## 1.22.1
+
+- `tb-gen-index`: pilula de găzduire din antet arată „Odoo Online • Odoo.sh • On-premise” și la modulele cu
+  `"online": true` în `static/description/banner.json`. Modulele Online păstrează un `__init__.py` gol, iar
+  `is_data_only` verifica doar lipsa lui, deci pagina lor arăta „Odoo.sh • On-premise”, deși bannerul spunea
+  „Odoo Online”. Fără marcaj, regula veche (fără `__init__.py`) rămâne.
+
 ## 1.22.0
 
 - `tb-gen-index`: la modulele cu tab Română, blocul de sub descriere (cererea de funcționalitate, statisticile,
