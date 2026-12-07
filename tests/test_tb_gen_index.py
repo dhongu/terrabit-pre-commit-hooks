@@ -43,6 +43,27 @@ class TestHostingBadge(unittest.TestCase):
             badges = tb_gen_index.build_badges(MANIFEST, lang, data_only=True)
             self.assertIn("Odoo Online &bull; Odoo.sh", badges)
 
+    def _banner(self, addon, content):
+        desc = os.path.join(addon, "static", "description")
+        os.makedirs(desc)
+        with open(os.path.join(desc, "banner.json"), "w", encoding="utf-8") as handle:
+            handle.write(content)
+
+    def test_online_marker_with_empty_init_is_online(self):
+        addon = self._addon(with_init=True)
+        self._banner(addon, '{"title": "X", "online": true}')
+        self.assertTrue(tb_gen_index.is_data_only(addon))
+
+    def test_banner_without_online_marker_keeps_init_rule(self):
+        addon = self._addon(with_init=True)
+        self._banner(addon, '{"title": "X"}')
+        self.assertFalse(tb_gen_index.is_data_only(addon))
+
+    def test_invalid_banner_json_keeps_init_rule(self):
+        addon = self._addon(with_init=True)
+        self._banner(addon, "{not json")
+        self.assertFalse(tb_gen_index.is_data_only(addon))
+
 
 class TestLanguageAndEuBadges(unittest.TestCase):
     """Insignele de limbi și UE din antet (aceleași reguli ca bannerul, 10.11.2026)."""
