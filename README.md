@@ -14,6 +14,7 @@ Hook-urile [pre-commit](https://pre-commit.com) comune ale suitelor de module Od
 | `check-fisa-consultant` | modulul nou (manifest absent din `HEAD`) are `readme/FISA_CONSULTANT.md`; la modulele existente fără fișă doar avertizează. Cheia `consultant_sheet` din manifest (`full` = fișă cu capturi, `simple` = fără capturi, `none` = fără fișă, sărit) hotărăște ce se cere; altă valoare pică | la commit, pe `__manifest__.py` |
 | `check-po-vs-pot` | traducerile noi din `.po` există în `.pot` (altfel Odoo le ignoră în tăcere) | la commit, pe `i18n/*.po` |
 | `check-xpath-position` | avertizează la xpath-urile care aleg nodul doar după poziție (`td[2]`, `td[last()-1]`) | la commit, pe `*.xml` |
+| `check-history-index` | prima versiune din `readme/HISTORY.md` = prima din tabul Versions al `static/description/index.html`; altfel pagina Apps arată istoricul vechi (`tb-gen-index` rulează doar manual). Paginile fără tab Versions sunt sărite | la commit, pe toate modulele |
 | `check-xss-patterns` | tipare XSS găsite la auditul după CVE-2026-130029: `Markup(f"...")`, `%`/`.format()`/`+` înainte de Markup, `Markup(json.dumps())`, `fields.Html(sanitize=False)` editabil, `text/html` fără CSP, `innerHTML`/`insertAdjacentHTML`/`$().html()`/`markup()` pe valori neliterale, `t-raw` (avertisment), iframe `allow-scripts allow-same-origin`. Excepție: `# xss-ok: <motiv>` pe linie sau deasupra (fără diferență între majuscule și minuscule; în JS `// Checked, xss-ok: <motiv>`, neatins de ESLint `capitalized-comments --fix`) | la commit, pe `*.py`/`*.js`/`*.xml` |
 | `tb-odoo-lint` | API-uri Odoo 19/20 eliminate sau redenumite (`<tree>`, `attrs=`, `<group expand>` în search, `uom_po_id`, `_sql_constraints`, `get_param` pe 20 etc.), doar în fișierele pe care modulul le încarcă | la commit, pe `*.py`/`*.xml`/`*.csv` |
 | `tb-gen-index` | generează `static/description/index.html` (Apps Store) din `readme/*.md` | manual |
@@ -62,6 +63,7 @@ Iese cu 1 la o constatare `block`; `--warn-only` iese mereu cu 0.
     - id: check-fisa-consultant
     - id: check-po-vs-pot
     - id: check-xpath-position
+    - id: check-history-index
     - id: tb-gen-index
       args: [--lang, ro, --scope-note]   # doar unde e nevoie
     - id: tb-gen-readme          # în locul oca-gen-addon-readme + tb-fisa-badge + tb-test-badge

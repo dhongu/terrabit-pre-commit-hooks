@@ -36,6 +36,13 @@
   language: python
   files: '\.xml$'
   verbose: true
+- id: check-history-index
+  name: Pagina Apps Store (index.html) la zi cu readme/HISTORY.md
+  entry: tb-check-history-index
+  language: python
+  # Suitele exclud readme/*.md la nivel global, deci hook-ul scanează singur toate modulele.
+  pass_filenames: false
+  always_run: true
 - id: check-xss-patterns
   name: Tipare XSS (Markup din f-string/%/format, Html fără sanitize, innerHTML, t-raw, iframe sandbox)
   entry: tb-check-xss-patterns
