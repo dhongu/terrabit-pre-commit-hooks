@@ -1,5 +1,13 @@
 # Istoric
 
+## 1.23.0
+
+- Hook nou `check-history-index`: pică dacă prima versiune din `readme/HISTORY.md` diferă de prima din tabul
+  Versions al `static/description/index.html`. `tb-gen-index` rulează doar la cerere, așa că intrările noi din
+  HISTORY.md ajungeau în commit fără pagina regenerată, iar Odoo Apps arăta istoricul vechi (pe 19.0, 113 module
+  în 12 suite). Recunoaște ambele șabloane ale tabului (data în `<span>` sau direct în titlu); paginile fără tab
+  Versions, scrise de mână, sunt sărite. Mesajul spune cum se regenerează pagina.
+
 ## 1.22.1
 
 - `tb-gen-index`: pilula de găzduire din antet arată „Odoo Online • Odoo.sh • On-premise” și la modulele cu
