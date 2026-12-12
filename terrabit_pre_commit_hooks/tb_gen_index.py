@@ -88,6 +88,7 @@ import json
 import logging
 import os
 import re
+import subprocess
 import sys
 
 import markdown
@@ -1576,27 +1577,74 @@ def _money(amount, manifest):
     return f"{amount:g} &euro;" if currency == "EUR" else f"{amount:g} {html_mod.escape(currency)}"
 
 
+def _git(*args, cwd):
+    try:
+        res = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return res.stdout.strip() if res.returncode == 0 else None
+
+
+def _main_checkout(path):
+    """Checkout-ul principal al repo-ului din care face parte `path` (și dintr-un `git worktree`).
+
+    `git rev-parse --git-common-dir` dă directorul git comun; primul rând din `git worktree list`
+    rulat pe el e checkout-ul principal (merge și la suite submodul, cu git-ul în `.git/modules/...`).
+    None în afara unui repo git sau fără git.
+    """
+    common = _git("rev-parse", "--path-format=absolute", "--git-common-dir", cwd=path)
+    if not common:
+        return None
+    listing = _git("--git-dir", common, "worktree", "list", "--porcelain", cwd=path) or ""
+    for line in listing.splitlines():
+        if line.startswith("worktree "):
+            return os.path.abspath(line[len("worktree ") :])
+    return os.path.dirname(common) if os.path.basename(common) == ".git" else None
+
+
 def _sibling_suites(root):
-    """Directoarele suitelor-frate ale suitei `root` (alte repo-uri Terrabit din același părinte)."""
-    parent = os.path.dirname(os.path.abspath(root))
+    """Directoarele suitelor-frate ale suitei `root` (alte repo-uri Terrabit din același părinte).
+
+    Când `root` e un `git worktree` (ex. `~/Odoo/worktrees/<suită>-<ramură>`), frații se caută lângă
+    checkout-ul principal al suitei, nu printre worktree-urile vecine, care pot fi pe alte ramuri (#32).
+    """
+    root = os.path.abspath(root)
+    main = _main_checkout(root)
+    base = main if main and os.path.isdir(main) else root
+    parent = os.path.dirname(base)
+    skip = {root, base}
     return [
         os.path.join(parent, d)
         for d in sorted(os.listdir(parent))
-        if os.path.join(parent, d) != os.path.abspath(root) and os.path.isdir(os.path.join(parent, d))
+        if os.path.join(parent, d) not in skip and os.path.isdir(os.path.join(parent, d))
     ]
 
 
-def _paid_closure(manifest, roots, found=None):
+def _odoo_series(manifest):
+    """Seria Odoo din `version` (`19.0.1.0.0` → `19.0`); None dacă versiunea n-o are."""
+    m = re.match(r"(\d+\.0)\.\d", str(manifest.get("version", "")))
+    return m.group(1) if m else None
+
+
+def _paid_closure(manifest, roots, found=None, series=None):
     """Dependențele din `manifest` (tranzitiv, DFS), căutate în `roots` (suita proprie prima, apoi frații).
-    Întoarce {nume tehnic: manifest}; ce nu e găsit (Odoo core, OCA) nu intră."""
+    Întoarce {nume tehnic: manifest}; ce nu e găsit (Odoo core, OCA) nu intră. Cu `series`, manifestele
+    din altă serie Odoo (ex. un frate pe 18.0 lângă un modul pe 19.0) se ignoră (#32)."""
     found = found if found is not None else {}
     for dep in manifest.get("depends") or []:
         if dep in found:
             continue
-        dep_man = next((m for m in (read_manifest(os.path.join(r, dep)) for r in roots) if m), None)
+        dep_man = next(
+            (
+                m
+                for m in (read_manifest(os.path.join(r, dep)) for r in roots)
+                if m and (not series or _odoo_series(m) in (None, series))
+            ),
+            None,
+        )
         if dep_man:
             found[dep] = dep_man
-            _paid_closure(dep_man, roots, found)
+            _paid_closure(dep_man, roots, found, series)
     return found
 
 
@@ -1606,7 +1654,8 @@ def paid_dependencies(addon_dir):
     addon_dir = os.path.abspath(addon_dir)
     root = os.path.dirname(addon_dir)
     roots = [root] + _sibling_suites(root)
-    found = _paid_closure(read_manifest(addon_dir), roots)
+    manifest = read_manifest(addon_dir)
+    found = _paid_closure(manifest, roots, series=_odoo_series(manifest))
     return [(tech, man) for tech, man in found.items() if man.get("price")]
 
 
