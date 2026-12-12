@@ -1,5 +1,15 @@
 # Istoric
 
+## 1.23.1
+
+- `tb-gen-index`: dependențele plătite din suitele-frate nu se mai iau din worktree-uri vecine pe alte ramuri
+  (#32). Rulat dintr-un `git worktree` (`~/Odoo/worktrees/<suită>-<ramură>`), generatorul lua ca frați toate
+  folderele de acolo, în ordine alfabetică, și folosea prima potrivire: pe bitshop_marketplace 19.0,
+  `deltatech_delivery` apărea cu link 18.0 și 50 € (din `bitshop_delivery-18.0-banner-refresh`), iar
+  `deltatech_product_brand` lipsea. Acum frații se caută lângă checkout-ul principal al suitei
+  (`git rev-parse --git-common-dir`), iar manifestele din altă serie Odoo decât modulul se ignoră.
+  Lista de cross-sell nu era afectată: citește doar suita proprie.
+
 ## 1.23.0
 
 - Hook nou `check-history-index`: pică dacă prima versiune din `readme/HISTORY.md` diferă de prima din tabul

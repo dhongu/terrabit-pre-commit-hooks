@@ -8,6 +8,7 @@ Rulează din rădăcina repo-ului de hook-uri:
 
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -281,6 +282,71 @@ class TestDependenciesPosition(unittest.TestCase):
         html = tb_gen_index.gen_index(self._suite(main_price=0), cross_sell=False)
         own = html.index("This module")
         self.assertIn("Free", html[own : html.index(">Base<")])
+
+
+class TestSiblingSuitesWorktree(unittest.TestCase):
+    """Dependențele plătite nu se iau din worktree-uri vecine pe alte ramuri (#32)."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(lambda: __import__("shutil").rmtree(self.tmp))
+
+    def _module(self, path, **values):
+        os.makedirs(path)
+        with open(os.path.join(path, "__manifest__.py"), "w", encoding="utf-8") as handle:
+            handle.write(repr(dict(MANIFEST, currency="EUR", **values)))
+
+    def _git(self, *args, cwd):
+        subprocess.run(
+            ["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *args],
+            cwd=cwd,
+            check=True,
+            capture_output=True,
+        )
+
+    def _prices(self, addon_dir):
+        return {tech: (man["price"], man["version"]) for tech, man in tb_gen_index.paid_dependencies(addon_dir)}
+
+    def test_other_series_sibling_ignored(self):
+        """Un frate pe 18.0, sortat înaintea celui pe 19.0, nu mai dă prețul și linkul."""
+        parent = os.path.join(self.tmp, "worktrees")
+        main = os.path.join(parent, "marketplace-19.0-fix", "tb_emag")
+        self._module(main, name="eMAG", price=200, depends=["tb_delivery", "tb_brand"])
+        self._module(
+            os.path.join(parent, "delivery-18.0-banner-refresh", "tb_delivery"),
+            name="Delivery",
+            price=50,
+            version="18.0.1.0.0",
+        )
+        self._module(os.path.join(parent, "delivery-19.0", "tb_delivery"), name="Delivery", price=100)
+        self._module(
+            os.path.join(parent, "brand-18.0-old", "tb_brand"), name="Brand", price=30, version="18.0.1.0.0"
+        )
+        self._module(os.path.join(parent, "brand-19.0", "tb_brand"), name="Brand", price=40)
+        self.assertEqual(
+            self._prices(main),
+            {"tb_delivery": (100, "19.0.1.0.0"), "tb_brand": (40, "19.0.1.0.0")},
+        )
+        html = tb_gen_index.build_dependencies(main, tb_gen_index.read_manifest(main))
+        self.assertIn("/apps/modules/19.0/tb_delivery", html)
+        self.assertNotIn("/18.0/", html)
+
+    def test_worktree_uses_main_checkout_siblings(self):
+        """Din `~/Odoo/worktrees/<suită>-<ramură>`, frații se caută lângă checkout-ul principal."""
+        addons = os.path.join(self.tmp, "odoo-addons")
+        suite = os.path.join(addons, "marketplace")
+        self._module(os.path.join(suite, "tb_emag"), name="eMAG", price=200, depends=["tb_delivery"])
+        self._git("init", "-q", cwd=suite)
+        self._git("add", "-A", cwd=suite)
+        self._git("commit", "-q", "-m", "init", cwd=suite)
+        self._module(os.path.join(addons, "delivery", "tb_delivery"), name="Delivery", price=100)
+        worktrees = os.path.join(self.tmp, "worktrees")
+        os.makedirs(worktrees)
+        # un worktree vechi, aceeași serie, sortat înaintea suitei: nu trebuie să conteze
+        self._module(os.path.join(worktrees, "a-delivery-19.0-stale", "tb_delivery"), name="Delivery", price=70)
+        wt = os.path.join(worktrees, "marketplace-19.0-fix")
+        self._git("worktree", "add", "-q", wt, cwd=suite)
+        self.assertEqual(self._prices(os.path.join(wt, "tb_emag")), {"tb_delivery": (100, "19.0.1.0.0")})
 
 
 class TestDemoGif(unittest.TestCase):
