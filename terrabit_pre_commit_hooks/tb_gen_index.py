@@ -553,12 +553,12 @@ SUPPORT = """
 # artificială a clasamentului (stimulente, cumpărări proprii) — o rugăminte simplă, fără
 # nimic la schimb, e în regulă. Textul diferă după cum modulul e gratuit sau plătit.
 RATING = """
-<div class="rounded-4 px-4 py-3 mb-4 text-center" style="background-color:#DEF1DD;color:%(body)s;">
-  <div class="mx-auto" style="font-size:16px;line-height:1.55;max-width:720px;">
+<div class="rounded-4 px-4 py-3 mb-4 d-flex flex-wrap align-items-center justify-content-between" style="background-color:#DEF1DD;color:%(body)s;gap:12px 24px;">
+  <div class="text-start" style="font-size:16px;line-height:1.55;flex:1 1 420px;">
     <span style="font-size:22px;line-height:1;color:%(primary)s;vertical-align:-2px;">&#9733;</span>
     <span class="fw-bold" style="color:%(primary)s;">%(title)s</span> %(text)s
   </div>
-  <a href="#loempia-comments" class="d-inline-block mt-3 fw-bold text-decoration-none"
+  <a href="#loempia-comments" class="d-inline-block fw-bold text-decoration-none"
      style="background-color:#FBB945;color:#4A3000;padding:8px 20px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(138,84,16,0.2);">&#9733; %(cta)s</a>
 </div>
 """
